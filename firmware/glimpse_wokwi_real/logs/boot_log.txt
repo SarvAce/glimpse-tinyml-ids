@@ -1,0 +1,33 @@
+# log_stream.py boot capture 2026-10-19 19:57:35
+# port COM5 @ 115200
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40378d2a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+I2C scan:
+  found 0x3C (OLED)
+  found 0x40 (INA219)
+  OLED 0x3C: OK   INA219 0x40: OK
+Model (flash, INT8 forward): 8312 bytes
+Weight arrays (flash, FP32 backward): 13316 bytes
+Backward static RAM buffers: 912 bytes
+arena_used_bytes(): 1612
+
+
+=== Latency benchmark (N=1000, WiFi off, 240 MHz) ===
+INT8 forward (TFLite Micro): mean 83.1 us  std 1.7  min 82  max 91
+FP32 forward (redundant)  : mean 76.9 us  std 1.4  min 76  max 93
+Grad x Input backward     : mean 89.6 us  std 1.4  min 89  max 94
+----------------------------------------------
+Detection only (INT8)            : 83.1 us
+XAI current (redundant fwd + bwd): +166.5 us  total 249.5 us  overhead x3.00
+Optimized unified FP32 pass      : total 166.5 us  overhead x2.17  (fwd+bwd, no TFLM, no redundant fwd)
+Redundant FP32 forward costs     : 76.9 us (46% of the add-on)
+FP32 weight copy in flash        : 13316 bytes (removable via fixed-point backward)

@@ -1,0 +1,5 @@
+dataset,check,got,expected,match
+N-BaIoT,rows in the full dataset,7062606,7062606,True
+N-BaIoT,NB11 split train/test,"(378000, 81000)","(378000, 81000)",True
+CICIoT2023,NB25 rows loaded,1202079,1202079,True
+NF-BoT-IoT-v2,rows in the parquet,30420086,30420086,True

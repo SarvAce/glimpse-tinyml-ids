@@ -1,0 +1,80 @@
+# saved 2026-11-05 19:40:34 from COM5
+=== GLIMPSE BENCH v2 | model 18f | 18-64-32-1 | tree yes ===
+chip ESP32-S3 rev 2 | 240 MHz | flash 16 MB | PSRAM 0 MB
+Arduino-ESP32 3.3.12 | ESP-IDF 5.5.5 | GCC 14.2.0 | optimisation -Os
+build Nov  5 2026 19:17:59
+
+-- footprint --
+MLP weights (flash, float32) : 13316 bytes, 3329 parameters
+scaler (flash)               : 144 bytes
+tree (flash)                 : 1386 bytes, 99 nodes, depth 10
+RAM buffers, explained pass  : 912 bytes (IG adds 216)
+free heap now                : 337280 bytes
+
+-- five test vectors: board vs host --
+ #  label  z_board     z_host      |dz|      p_board   top_board  top_host  tree_board  tree_host
+ 0      0   -18.52502   -18.52500  0.000019  0.000000          0         0    0.000000   0.000000
+ 1      1     2.50538     2.50540  0.000019  0.924518          2         2    0.999705   0.999705
+ 2      1    15.50913    15.50910  0.000034  1.000000          0         0    1.000000   1.000000
+ 3      1    29.21064    29.21060  0.000042  1.000000          0         0    1.000000   1.000000
+ 4      1    21.68006    21.68010  0.000044  1.000000          0         0    1.000000   1.000000
+verdicts 5/5 | top-1 5/5 | max |dz| 0.000044 (limit 0.0010) | tree 5/5 | PASS
+
+-- cold start: first explained pass after a reset, 30 resets (us) --
+                                       mean   median      p99      min      max
+forward, cold                        587.74   587.78   587.97   586.92   587.99
+backward after cold forward           99.08    99.16    99.28    98.64    99.28
+forward + backward, cold             686.82   686.95   687.15   686.08   687.15
+forward + backward, 2nd pass         165.34   165.32   165.42   165.31   165.42
+tree, cold                            20.09    20.70    21.84    16.74    21.84
+
+-- warm: 1000 timed calls each after 50 warm-up calls (IG: 200) (us) --
+                                       mean   median      p99      min      max
+standardise raw -> z                   5.18     5.15     5.28     5.15     9.85
+forward (verdict only)                75.98    75.62    80.18    75.62    80.18
+backward (after forward)              88.77    88.37    93.00    88.29    93.00
+forward + backward + top-1           166.13   165.33   170.11   165.28   170.12
+raw -> verdict + top-1               171.30   170.48   175.26   170.43   175.27
+integrated gradients, 32 steps      5322.54  5321.65  5327.30  5319.54  5327.34
+decision tree (raw input)              0.81     0.89     1.00     0.50     5.42
+explained verdict / verdict only (means): 2.19x | IG-32 / explained verdict: 32.0x
+
+-- machine-readable (BENCH: model,workload,mean,median,p99,min,max | COLD: model,reset,fwd,bwd,fwd_2nd,bwd_2nd,tree; us) --
+BENCH,18f,std,5.179,5.150,5.279,5.150,9.854
+BENCH,18f,fwd,75.978,75.625,80.183,75.625,80.183
+BENCH,18f,bwd,88.774,88.367,93.000,88.292,93.004
+BENCH,18f,fwd_bwd,166.127,165.333,170.113,165.279,170.117
+BENCH,18f,raw_to_verdict,171.296,170.483,175.262,170.429,175.267
+BENCH,18f,ig32,5322.536,5321.654,5327.300,5319.538,5327.337
+BENCH,18f,tree,0.811,0.887,1.004,0.504,5.421
+COLD,18f,0,587.217,99.183,75.658,89.662,16.737
+COLD,18f,1,587.792,98.642,75.662,89.646,19.429
+COLD,18f,2,587.742,99.158,75.658,89.688,21.725
+COLD,18f,3,587.554,99.283,75.658,89.762,21.837
+COLD,18f,4,587.742,99.133,75.658,89.662,20.700
+COLD,18f,5,587.754,99.183,75.658,89.662,16.737
+COLD,18f,6,587.617,98.642,75.662,89.646,19.429
+COLD,18f,7,587.967,99.158,75.658,89.688,21.725
+COLD,18f,8,587.842,99.283,75.658,89.762,21.837
+COLD,18f,9,587.779,99.133,75.658,89.662,20.700
+COLD,18f,10,587.942,99.183,75.658,89.662,16.737
+COLD,18f,11,587.892,98.642,75.662,89.646,19.429
+COLD,18f,12,587.867,99.158,75.658,89.688,21.725
+COLD,18f,13,587.867,99.283,75.658,89.762,21.837
+COLD,18f,14,587.629,99.133,75.658,89.662,20.700
+COLD,18f,15,587.667,99.183,75.658,89.662,16.737
+COLD,18f,16,587.754,98.642,75.662,89.646,19.429
+COLD,18f,17,586.917,99.158,75.658,89.688,21.725
+COLD,18f,18,587.717,99.283,75.658,89.762,21.837
+COLD,18f,19,587.929,99.133,75.658,89.662,20.700
+COLD,18f,20,587.904,99.183,75.658,89.662,16.737
+COLD,18f,21,587.654,98.642,75.662,89.646,19.429
+COLD,18f,22,587.804,99.158,75.658,89.688,21.725
+COLD,18f,23,587.692,99.283,75.658,89.762,21.837
+COLD,18f,24,587.904,99.133,75.658,89.662,20.700
+COLD,18f,25,587.779,99.183,75.658,89.662,16.737
+COLD,18f,26,587.804,98.642,75.662,89.646,19.429
+COLD,18f,27,587.992,99.158,75.658,89.688,21.725
+COLD,18f,28,587.667,99.283,75.658,89.762,21.837
+COLD,18f,29,587.942,99.133,75.658,89.662,20.700
+=== END (press Enter in the Serial Monitor to print again) ===

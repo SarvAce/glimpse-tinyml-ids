@@ -1,0 +1,28 @@
+demo_raw_labeled.csv : 5 rows x 18 features, labels [0, 1, 1, 1, 1]
+scaler.h             : 18 means, 18 stds
+gradxinput_weights.h : 18-64-32-1, 3329 parameters
+
+--- step 1: does the raw CSV standardise to test_vectors.h? ---
+max abs diff   : 2.073e-07   (gate: < 1e-4)
+per-row max    : [2.073e-07 2.073e-07 2.073e-07 2.073e-07 2.073e-07]
+labels agree   : True  (csv [0, 1, 1, 1, 1] / header [0, 1, 1, 1, 1])
+VERDICT        : MATCH
+
+--- step 2: host forward + analytic backward on those five rows ---
+ #  type          label      logit         p  verdict  top feature              |dz/dx|  ok
+-------------------------------------------------------------------------------------------
+ 0  benign            0   -18.5250  0.000000   BENIGN  H_L0.01_weight           22.4415  OK
+ 1  gafgyt.tcp        1     2.5054  0.924518   ATTACK  HH_L0.01_magnitude       48.5473  OK
+ 2  mirai.scan        1    15.5091  1.000000   ATTACK  H_L0.01_weight            7.7190  OK
+ 3  mirai.ack         1    29.2106  1.000000   ATTACK  H_L0.01_weight            8.5660  OK
+ 4  gafgyt.combo      1    21.6801  1.000000   ATTACK  H_L0.01_weight            5.0722  OK
+
+--- step 3: what the board should print, line for line ---
+(the firmware prints p to 3 decimals, so compare at that precision)
+  BENIGN p=0.000 top=H_L0.01_weight | label=0 OK
+  ATTACK p=0.925 top=HH_L0.01_magnitude | label=1 OK
+  ATTACK p=1.000 top=H_L0.01_weight | label=1 OK
+  ATTACK p=1.000 top=H_L0.01_weight | label=1 OK
+  ATTACK p=1.000 top=H_L0.01_weight | label=1 OK
+
+host agrees with the labels on 5/5 vectors.

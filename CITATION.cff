@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper below."
+title: "GLIMPSE: explainable TinyML intrusion detection on an ESP32-S3"
+type: software
+license: MIT
+authors:
+  - family-names: Dungarwal
+    given-names: Sarvesh
+    email: sarvesh.dungarwal.btech2024@sitpune.edu.in
+    affiliation: "Symbiosis Institute of Technology, Pune Campus, Symbiosis International (Deemed University), Pune, India"
+  - family-names: Deshmukh
+    given-names: Priyanka V.
+    email: priyanka.deshmukh@sitpune.edu.in
+    affiliation: "Symbiosis Institute of Technology, Pune Campus, Symbiosis International (Deemed University), Pune, India"
+  - family-names: Mishra
+    given-names: Nivedita
+    email: nivedita.mishra@sitpune.edu.in
+    affiliation: "Symbiosis Institute of Technology, Pune Campus, Symbiosis International (Deemed University), Pune, India"
+  - family-names: Kolhar
+    given-names: Shrikrishna
+    email: shrikrishna.kolhar@sitpune.edu.in
+    affiliation: "Symbiosis Institute of Technology, Pune Campus, Symbiosis International (Deemed University), Pune, India"
+preferred-citation:
+  type: article
+  title: "Explaining every verdict on a microcontroller: cost, validity and failure modes of a gradient-attributed TinyML intrusion detector"
+  authors:
+    - family-names: Dungarwal
+      given-names: Sarvesh
+    - family-names: Deshmukh
+      given-names: Priyanka V.
+    - family-names: Mishra
+      given-names: Nivedita
+    - family-names: Kolhar
+      given-names: Shrikrishna
+  status: submitted
+  year: 2026

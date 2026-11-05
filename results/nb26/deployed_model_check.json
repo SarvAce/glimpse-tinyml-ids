@@ -1,0 +1,22 @@
+{
+ "test_rows": 81000,
+ "accuracy": 0.9965432098765432,
+ "f1": 0.9981180772126035,
+ "recall": 0.9991119244328427,
+ "precision": 0.9971262052480326,
+ "benign_fpr": 0.032026339419335526,
+ "TP": 74252,
+ "TN": 6468,
+ "FP": 214,
+ "FN": 66,
+ "nb11_accuracy_printed": 0.9965,
+ "nb11_f1_printed": 0.9981,
+ "five_vector_max_diff": 4.76837158203125e-07,
+ "stability_spearman_mean": 0.9632610939112487,
+ "stability_spearman_sd": 0.05890277644920293,
+ "stability_n": 1000,
+ "stability_noise": 0.01,
+ "stability_top1_agreement": 0.994,
+ "stability_top3_overlap": 0.991,
+ "demo_rows": 4000
+}

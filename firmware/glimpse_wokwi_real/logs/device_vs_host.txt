@@ -1,0 +1,42 @@
+=== device against host, row for row ===
+stream log      : logs\stream_log.txt
+host reference  : live\demo_heldout_hostp.csv
+host top-1 from : live\host_top_features.csv
+compared source : demo_heldout.csv
+board rows      : 4000   host rows: 4000   paired: 4000
+
+scored rows        : 4000
+verdict agree      : 4000/4000  (100.000 %)
+max |delta p|      : 0.0005  (row 1630)   gate: <= 0.001
+top-feature agree  : 4000/4000  (100.000 %)
+  how hard that was : the host's top-1 takes 2 distinct values over these rows H_L0.01_weight 73.9%, HH_L0.01_magnitude 26.1%
+  With so few possible answers, agreement here is a weak test on its own -
+  read it together with the top-2 gap column below, which says how much room
+  float32 had to reorder them.
+  smallest relative top-2 gap on any row: 9.65e-04  (near-tie threshold 0.0001)
+echoed label agree : 4000/4000
+NO_REPLY           : 0
+unparsed replies   : 0
+
+--- confusion matrices on the same rows ---
+device   N=4000   TP=3587   TN=383   FP=19   FN=11    acc= 99.25%  recall= 99.69%  benignFPR=  4.73%  F1= 99.58%
+host     N=4000   TP=3587   TN=383   FP=19   FN=11    acc= 99.25%  recall= 99.69%  benignFPR=  4.73%  F1= 99.58%
+
+--- the firmware's own REPORT (logs\report.txt) ---
+  N=4005  TP=3591 TN=384 FP=19 FN=11
+  accuracy=99.25%  recall=99.69%  benignFPR=4.71%  precision=99.47%  F1=99.58%
+  (REPORT covers every labelled row streamed since RESET, so it includes
+   demo_raw_labeled.csv as well as demo_heldout.csv - expect it to differ slightly)
+
+wrote logs\retry_rows.csv: 0 rows to re-stream (0 disagreements, 0 unanswered)
+
+=== gates ===
+verdict agreement 100 %                  : PASS
+max |delta p| <= 0.001                   : PASS
+no NO_REPLY                              : PASS
+no unparsed replies                      : PASS
+top feature agrees (beyond near-ties)    : PASS
+echoed labels agree                      : PASS
+
+K3 is done when all six pass, or when every exception is explained in writing and
+the explanation sits beside these logs.

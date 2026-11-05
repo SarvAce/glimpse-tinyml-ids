@@ -1,0 +1,76 @@
+dataset,protocol,part,space,n_train,n_test,train_dup_rate_pct,test_dup_rate_pct,test_seen_in_train,test_seen_pct,test_seen_same_label_pct,test_seen_other_label_pct,benign_test_seen_pct,attack_test_seen_pct,heldout,heldout_rows,heldout_seen_pct,heldout_seen_as_attack_pct,heldout_seen_as_benign_pct
+N-BaIoT,NB16 random split,15% test,full,411049,88082,33.2919,23.9572,37640,42.7329,42.7329,0.0,2.2876,47.2642,,,,,
+N-BaIoT,NB16 random split,15% test,selected20,411049,88082,33.2919,23.9572,37640,42.7329,42.7329,0.0,2.2876,47.2642,,,,,
+N-BaIoT,NB16 temporal split,last 15% of each stream,full,411086,88043,36.8796,34.1027,18563,21.084,21.084,0.0,2.1305,23.2077,,,,,
+N-BaIoT,NB16 temporal split,last 15% of each stream,selected20,411086,88043,36.8796,34.1027,18563,21.084,21.084,0.0,2.1305,23.2077,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 1,full,463700,71991,34.5456,18.8454,31983,44.4264,44.4264,0.0,0.0,48.6086,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 2,full,462604,73209,35.399,18.7969,28475,38.8955,38.8955,0.0,0.0,42.7219,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 3,full,493908,38427,32.6775,35.9279,31051,80.8052,80.8052,0.0,0.0153,97.3049,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 4,full,462841,72946,34.9924,18.1079,30339,41.591,41.591,0.0,0.0,45.8252,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 5,full,462812,72978,34.5501,19.1345,32675,44.7738,44.7738,0.0,0.0145,49.4521,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 6,full,463527,72183,35.5647,19.1804,27254,37.7568,37.7568,0.0,0.0152,41.5347,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 7,full,492921,39523,34.6713,35.1163,20494,51.8534,51.8534,0.0,0.0153,62.0925,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 8,full,462071,73801,34.8968,18.7044,31035,42.0523,42.0523,0.0,0.0,46.2202,,,,,
+N-BaIoT,NB16 leave-one-device-out,device 9,full,463553,72155,33.4497,18.8843,38050,52.7337,52.7337,0.0,0.0,57.9633,,,,,
+N-BaIoT,NB18/19b cross-family,gafgyt->mirai,full,308497,244439,58.2181,4.818,168,0.0687,0.0687,0.0,1.8938,0.0,mirai,235568.0,0.0,0.0,0.0
+N-BaIoT,NB18/19b cross-family,gafgyt->mirai,selected24,308497,244439,58.2181,4.818,168,0.0687,0.0687,0.0,1.8938,0.0,mirai,235568.0,0.0,0.0,0.0
+N-BaIoT,NB18/19b cross-family,mirai->gafgyt,full,257277,301350,3.9459,67.8284,172,0.0571,0.0571,0.0,1.9389,0.0,gafgyt,292479.0,0.0,0.0,0.0
+N-BaIoT,NB18/19b cross-family,mirai->gafgyt,selected20,257277,301350,3.9459,67.8284,172,0.0571,0.0571,0.0,1.9389,0.0,gafgyt,292479.0,0.0,0.0,0.0
+N-BaIoT,NB11 deployed model,random 15% test,full,378000,81000,11.7759,2.7889,17914,22.116,22.116,0.0,1.7659,23.9457,,,,,
+N-BaIoT,NB11 deployed model,random 15% test,selected18,378000,81000,34.8799,31.2037,32187,39.737,39.737,30.0654,1.7809,43.1497,,,,,
+CICIoT2023,NB21 in-distribution,random 15% test,full,869439,186310,8.9604,3.1109,27284,14.6444,14.6444,0.0,0.0,14.9976,,,,,
+CICIoT2023,NB21 in-distribution,random 15% test,selected30,869439,186310,8.9608,3.1115,27285,14.6449,14.6449,0.0,0.0,14.9981,,,,,
+CICIoT2023,NB21 leave-one-family-out,held-out ddos,full,319284,908553,2.9798,14.1712,0,0.0,0.0,0.0,0.0,0.0,ddos,904165.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out ddos,selected30,319284,908553,2.981,14.1723,0,0.0,0.0,0.0,0.0,0.0,ddos,904165.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out dos,full,1008046,219791,13.0,3.2854,0,0.0,0.0,0.0,0.0,0.0,dos,215403.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out dos,selected28,1008046,219791,13.0057,3.2968,0,0.0,0.0,0.0,0.0,0.0,dos,215403.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out mirai,full,1153575,74262,11.7872,3.0877,0,0.0,0.0,0.0,0.0,0.0,mirai,69874.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out mirai,selected27,1153575,74262,11.7935,3.0877,0,0.0,0.0,0.0,0.0,0.0,mirai,69874.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out recon,full,1153575,13870,11.7872,0.0072,0,0.0,0.0,0.0,0.0,0.0,recon,9482.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out recon,selected26,1153575,13870,11.7935,0.0072,0,0.0,0.0,0.0,0.0,0.0,recon,9482.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out spoofing,full,1150164,17281,11.8222,0.0,0,0.0,0.0,0.0,0.0,0.0,spoofing,12893.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out spoofing,selected27,1150164,17281,12.9629,0.0,0,0.0,0.0,0.0,0.0,0.0,spoofing,12893.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out web,full,1162416,5029,11.6976,0.0,0,0.0,0.0,0.0,0.0,0.0,web,641.0,0.0,0.0,0.0
+CICIoT2023,NB21 leave-one-family-out,held-out web,selected26,1162416,5029,11.7036,0.0,0,0.0,0.0,0.0,0.0,0.0,web,641.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out ddos,full,262573,879849,2.5284,13.8631,0,0.0,0.0,0.0,0.0,0.0,ddos,875593.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out ddos,selected30,262573,879849,2.5284,13.8633,0,0.0,0.0,0.0,0.0,0.0,ddos,875593.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out dos,full,829999,212290,11.546,3.1575,0,0.0,0.0,0.0,0.0,0.0,dos,208034.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out dos,selected29,829999,212290,11.5495,3.1608,0,0.0,0.0,0.0,0.0,0.0,dos,208034.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out mirai,full,949496,71705,10.4407,3.0807,0,0.0,0.0,0.0,0.0,0.0,mirai,67449.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out mirai,selected27,949496,71705,11.546,4.227,0,0.0,0.0,0.0,0.0,0.0,mirai,67449.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out recon,full,999098,13349,10.0892,0.015,0,0.0,0.0,0.0,0.0,0.0,recon,9093.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out recon,selected30,999098,13349,11.2112,0.03,0,0.0,0.0,0.0,0.0,0.0,recon,9093.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out spoofing,full,999098,16823,10.0892,0.0,0,0.0,0.0,0.0,0.0,0.0,spoofing,12567.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out spoofing,selected30,999098,16823,11.2112,0.0,0,0.0,0.0,0.0,0.0,0.0,spoofing,12567.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out web,full,1009248,4881,9.9877,0.0,0,0.0,0.0,0.0,0.0,0.0,web,625.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out web,selected28,1009248,4881,9.9934,0.0,0,0.0,0.0,0.0,0.0,0.0,web,625.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out bruteforce,full,1009485,4602,9.9854,0.0,0,0.0,0.0,0.0,0.0,0.0,bruteforce,346.0,0.0,0.0,0.0
+CICIoT2023,NB25 leave-one-family-out,held-out bruteforce,selected28,1009485,4602,9.991,0.0,0,0.0,0.0,0.0,0.0,0.0,bruteforce,346.0,0.0,0.0,0.0
+NF-BoT-IoT-v2,NB22 in-distribution,random 15% test,full,700000,150000,82.6511,75.2807,128992,85.9947,85.9947,0.0,19.9792,95.7053,,,,,
+NF-BoT-IoT-v2,NB22 in-distribution,random 15% test,selected26,700000,150000,82.8047,75.4713,129179,86.1193,86.1193,0.0,20.0208,95.8422,,,,,
+NF-BoT-IoT-v2,NB22 leave-one-family-out,held-out ddos,full,482946,429449,81.1273,93.9916,3885,0.9046,0.9046,0.0,20.0093,0.0,ddos,410033.0,0.0,0.0,0.0
+NF-BoT-IoT-v2,NB22 leave-one-family-out,held-out ddos,selected24,482946,429449,81.9787,94.1637,4750,1.1061,1.1061,0.0,24.2789,0.0088,ddos,410033.0,0.0088,0.0088,0.0
+NF-BoT-IoT-v2,NB22 leave-one-family-out,held-out dos,full,500638,411757,83.0255,92.2299,3977,0.9659,0.9659,0.0,20.4831,0.0,dos,392341.0,0.0,0.0,0.0
+NF-BoT-IoT-v2,NB22 leave-one-family-out,held-out dos,selected23,500638,411757,83.1547,92.4635,4270,1.037,1.037,0.0,20.9209,0.053,dos,392341.0,0.053,0.053,0.0
+NF-BoT-IoT-v2,NB22 leave-one-family-out,held-out recon,full,500638,87538,83.0442,42.064,3896,4.4506,4.4506,0.0,20.0659,0.0,recon,68122.0,0.0,0.0,0.0
+NF-BoT-IoT-v2,NB22 leave-one-family-out,held-out recon,selected20,500638,87538,83.1719,43.1812,4005,4.5752,4.542,0.0331,20.4728,0.044,recon,68122.0,0.044,0.0015,0.0426
+NF-v2 (shared schema),NB23 in-distribution,NF-BoT-IoT-v2 15% test,full,280000,60000,64.1261,53.8217,41939,69.8983,69.8983,0.0,20.4508,93.3464,,,,,
+NF-v2 (shared schema),NB23 in-distribution,NF-BoT-IoT-v2 15% test,selected22,280000,60000,64.2739,53.9167,42032,70.0533,70.0533,0.0,20.4611,93.57,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-BoT-IoT-v2 -> NF-CSE-CIC-IDS2018-v2,full,280000,400000,64.1261,45.1098,1845,0.4613,0.4403,0.021,0.054,0.8685,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-BoT-IoT-v2 -> NF-ToN-IoT-v2,full,280000,400000,64.1261,51.621,32587,8.1467,0.245,7.9018,15.841,0.4525,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-BoT-IoT-v2 -> NF-UNSW-NB15-v2,full,280000,400000,64.1261,53.3975,0,0.0,0.0,0.0,0.0,0.0,,,,,
+NF-v2 (shared schema),NB23 in-distribution,NF-CSE-CIC-IDS2018-v2 15% test,full,280000,60000,43.0179,32.5483,29535,49.225,49.225,0.0,31.885,66.5523,,,,,
+NF-v2 (shared schema),NB23 in-distribution,NF-CSE-CIC-IDS2018-v2 15% test,selected23,280000,60000,45.1407,34.6567,30840,51.4,51.365,0.6467,34.3426,68.4449,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-CSE-CIC-IDS2018-v2 -> NF-BoT-IoT-v2,full,280000,400000,43.0179,65.9795,2630,0.6575,0.6322,0.0253,0.0518,0.9473,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-CSE-CIC-IDS2018-v2 -> NF-ToN-IoT-v2,full,280000,400000,43.0179,51.621,74342,18.5855,12.515,6.0705,36.6775,0.4935,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-CSE-CIC-IDS2018-v2 -> NF-UNSW-NB15-v2,full,280000,400000,43.0179,53.3975,0,0.0,0.0,0.0,0.0,0.0,,,,,
+NF-v2 (shared schema),NB23 in-distribution,NF-ToN-IoT-v2 15% test,full,280000,60000,49.5429,40.7217,33199,55.3317,55.3317,0.0,67.9538,42.609,,,,,
+NF-v2 (shared schema),NB23 in-distribution,NF-ToN-IoT-v2 15% test,selected25,280000,60000,49.7261,40.8917,33330,55.55,55.53,0.19,68.0667,42.9336,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-ToN-IoT-v2 -> NF-BoT-IoT-v2,full,280000,400000,49.5429,65.9795,3638,0.9095,0.0615,0.848,0.1738,1.2614,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-ToN-IoT-v2 -> NF-CSE-CIC-IDS2018-v2,full,280000,400000,49.5429,45.1098,3276,0.819,0.3018,0.5172,0.5925,1.0455,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-ToN-IoT-v2 -> NF-UNSW-NB15-v2,full,280000,400000,49.5429,53.3975,0,0.0,0.0,0.0,0.0,0.0,,,,,
+NF-v2 (shared schema),NB23 in-distribution,NF-UNSW-NB15-v2 15% test,full,280000,60000,52.3086,46.98,33300,55.5,55.5,0.0,56.2969,52.078,,,,,
+NF-v2 (shared schema),NB23 in-distribution,NF-UNSW-NB15-v2 15% test,selected27,280000,60000,52.375,47.0767,33322,55.5367,55.5367,0.0,56.3195,52.1751,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-UNSW-NB15-v2 -> NF-BoT-IoT-v2,full,280000,400000,52.3086,65.9795,0,0.0,0.0,0.0,0.0,0.0,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-UNSW-NB15-v2 -> NF-CSE-CIC-IDS2018-v2,full,280000,400000,52.3086,45.1098,0,0.0,0.0,0.0,0.0,0.0,,,,,
+NF-v2 (shared schema),NB23 zero-shot target,NF-UNSW-NB15-v2 -> NF-ToN-IoT-v2,full,280000,400000,52.3086,51.621,0,0.0,0.0,0.0,0.0,0.0,,,,,

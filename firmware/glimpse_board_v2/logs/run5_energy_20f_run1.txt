@@ -1,0 +1,28 @@
+# first 20f battery run (run 1). Copied from the terminal output; the file run5_energy_20f.txt was later overwritten and now holds run 2.
+=== GLIMPSE ENERGY v2 | model 20f | run 1 | 3 rounds x 10 s windows ===
+ENERGY,model,round,workload,V,I_mA,P_mW,T_s,busy_s,n,E_mJ
+ENERGY,20f,0,idle,8.2496,50.298,414.93,10.002,9.113,0,4148.089
+ENERGY,20f,0,det,7.7805,77.880,605.94,10.002,9.040,113463,6059.144
+ENERGY,20f,0,xai,7.6406,76.770,586.57,10.003,9.043,52142,5865.743
+ENERGY,20f,0,ig32,7.5027,77.179,579.05,10.005,9.123,1651,5791.031
+ENERGY,20f,0,tree,7.4367,73.172,544.16,10.002,9.037,4711837,5440.901
+ENERGY,20f,1,idle,7.2941,50.757,370.23,10.002,9.113,0,3700.771
+ENERGY,20f,1,det,7.2686,78.251,568.78,10.002,9.040,113463,5686.964
+ENERGY,20f,1,xai,7.1786,77.063,553.20,10.003,9.043,52142,5531.645
+ENERGY,20f,1,ig32,7.0827,77.513,549.00,10.005,9.123,1651,5491.151
+ENERGY,20f,1,tree,7.0524,73.499,518.35,10.002,9.037,4711811,5182.591
+ENERGY,20f,2,idle,7.0702,50.730,358.67,10.002,9.113,0,3585.182
+ENERGY,20f,2,det,6.6727,78.534,524.04,10.002,9.040,113463,5239.055
+ENERGY,20f,2,xai,6.9163,77.166,533.71,10.003,9.043,52142,5336.562
+ENERGY,20f,2,ig32,6.8255,77.805,531.06,10.005,9.123,1651,5311.145
+ENERGY,20f,2,tree,6.8072,73.616,501.12,10.002,9.037,4711815,5009.814
+
+per inference (mean over rounds; active = above idle in the same round)
+workload                P_mW     dP_mW       t_us  E_active_uJ   E_total_uJ
+idle                  381.06         -          -            -            -
+verdict               566.06    185.00      79.68      16.3082      49.8993
+verdict+saliency      557.62    176.56     173.43      33.8728     106.9768
+IG-32                 552.83    171.77    5525.87    1040.9425    3350.1569
+tree                  520.99    139.93       1.92       0.2970       1.1060
+active energy, verdict+saliency / verdict: 2.08x
+=== END ===

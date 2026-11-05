@@ -1,0 +1,22 @@
+{
+ "model_randomisation": {
+  "spearman_mean": -0.013178740970072244,
+  "spearman_sd_across_inits": 0.07743296550819105,
+  "abs_spearman_mean": 0.1828889576883385,
+  "top1_agreement_mean": 0.0394,
+  "n_inits": 5,
+  "n_rows": 2000
+ },
+ "data_randomisation": {
+  "spearman_mean": 0.08142105263157894,
+  "spearman_sd": 0.19847150654741547,
+  "abs_spearman_mean": 0.18290608875128997,
+  "top1_agreement": 0.031,
+  "permuted_label_train_acc": 0.91696,
+  "n_rows": 2000
+ },
+ "control_same_model_1pct_noise": {
+  "spearman_mean": 0.966499484004128,
+  "spearman_sd": 0.057909235853438504
+ }
+}

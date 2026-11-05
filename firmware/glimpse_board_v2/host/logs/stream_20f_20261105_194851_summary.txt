@@ -1,0 +1,14 @@
+GLIMPSE stream check | model 20f | 4000 rows | stream_4000_20f.csv | 2026-11-05 19:49
+host reference           : csv
+verdicts agree with host : 4000/4000
+top-1 feature agrees     : 4000/4000
+max |p_board - p_host|   : 5.38e-07
+board vs labels          : TP 3667  FP 0  FN 3  TN 330
+recall                   : 0.9992
+benign false-alarm rate  : 0.0000  (0 of 330)
+explained pass on board  : mean 181.28 us, median 179.05, p99 192.62, max 721.25
+tree verdicts agree      : 4000/4000, max |dp| 5.00e-08
+tree vs labels           : recall 0.9997, false-alarm rate 0.0030
+tree on board            : mean 1.01 us, max 10.90
+board counters           : REPORT,4000,3667,0,3,330
+row log                  : logs\stream_20f_20261105_194851.csv

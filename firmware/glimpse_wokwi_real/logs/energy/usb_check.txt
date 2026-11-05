@@ -1,0 +1,19 @@
+I2C scan:
+  found 0x3C (OLED)
+  found 0x40 (INA219)
+  OLED 0x3C: OK   INA219 0x40: OK
+Model (flash, INT8 forward): 8312 bytes
+Weight arrays (flash, FP32 backward): 13316 bytes
+Backward static RAM buffers: 912 bytes
+arena_used_bytes(): 1612
+
+
+=== Latency benchmark (N=1000, WiFi off, 240 MHz) ===
+=== INA219 ENERGY (WiFi off; power via battery through Vin+/Vin-) ===
+Bus voltage: 0.856 V
+idle      : -0.79 mA  -0.7 mW
+detection : -0.79 mA  -0.7 mW  t=76.0 us  E=-52 nJ  (dP=-0.0 mW)
+det + XAI : -0.79 mA  -0.7 mW  t=164.8 us  E=-112 nJ  (dP=-0.0 mW)
+marginal XAI energy/inference : -60 nJ
+OLED update: -0.79 mA  (dP vs det = 0.0 mW)
+NOTE: ~0 current -> INA219 not in the power path. Power via battery through Vin+/Vin- with USB out.

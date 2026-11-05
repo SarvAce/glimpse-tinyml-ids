@@ -1,0 +1,1344 @@
+{
+ "minutes": 21.2,
+ "test_mode": false,
+ "reproduction_ok": true,
+ "S1": [
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "MLP @0.5",
+   "withheld_recall": 0.067014,
+   "benign_fpr": 0.001155,
+   "auc": 0.753348
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "MLP @1%",
+   "withheld_recall": 0.186895,
+   "benign_fpr": 0.01212,
+   "auc": 0.753348
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "MLP @tree10 FPR",
+   "withheld_recall": 0.110213,
+   "benign_fpr": 0.0028,
+   "auc": 0.753348
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "random forest 50x10 @0.5",
+   "withheld_recall": 0.323115,
+   "benign_fpr": 0.00141,
+   "auc": 0.891559
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "random forest 50x10 @1%",
+   "withheld_recall": 0.477537,
+   "benign_fpr": 0.011924,
+   "auc": 0.891559
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "tree depth 10 @0.5",
+   "withheld_recall": 0.340848,
+   "benign_fpr": 0.002095,
+   "auc": 0.769539
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "tree depth 10 @1%",
+   "withheld_recall": 0.342771,
+   "benign_fpr": 0.002213,
+   "auc": 0.769539
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "tree depth 14 @0.5",
+   "withheld_recall": 0.381756,
+   "benign_fpr": 0.003759,
+   "auc": 0.825619
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "tree depth 14 @1%",
+   "withheld_recall": 0.388839,
+   "benign_fpr": 0.004582,
+   "auc": 0.825619
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "tree depth 6 @0.5",
+   "withheld_recall": 0.308488,
+   "benign_fpr": 0.000822,
+   "auc": 0.713173
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "stealthy",
+   "model": "tree depth 6 @1%",
+   "withheld_recall": 0.312733,
+   "benign_fpr": 0.002585,
+   "auc": 0.713173
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "MLP @0.5",
+   "withheld_recall": 0.969928,
+   "benign_fpr": 0.001514,
+   "auc": 0.999663
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "MLP @1%",
+   "withheld_recall": 0.997062,
+   "benign_fpr": 0.010887,
+   "auc": 0.999663
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "MLP @tree10 FPR",
+   "withheld_recall": 0.983658,
+   "benign_fpr": 0.0053,
+   "auc": 0.999663
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "random forest 50x10 @0.5",
+   "withheld_recall": 0.995569,
+   "benign_fpr": 0.001566,
+   "auc": 0.999965
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "random forest 50x10 @1%",
+   "withheld_recall": 0.999167,
+   "benign_fpr": 0.0112,
+   "auc": 0.999965
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "tree depth 10 @0.5",
+   "withheld_recall": 0.995531,
+   "benign_fpr": 0.003002,
+   "auc": 0.997919
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "tree depth 10 @1%",
+   "withheld_recall": 0.996149,
+   "benign_fpr": 0.004804,
+   "auc": 0.997919
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "tree depth 14 @0.5",
+   "withheld_recall": 0.998849,
+   "benign_fpr": 0.006501,
+   "auc": 0.996438
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "tree depth 14 @1%",
+   "withheld_recall": 0.666648,
+   "benign_fpr": 0.005169,
+   "auc": 0.996438
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "tree depth 6 @0.5",
+   "withheld_recall": 0.980969,
+   "benign_fpr": 0.001096,
+   "auc": 0.996469
+  },
+  {
+   "dataset": "CICIoT2023",
+   "group": "volumetric/botnet",
+   "model": "tree depth 6 @1%",
+   "withheld_recall": 0.980979,
+   "benign_fpr": 0.001723,
+   "auc": 0.996469
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "MLP @0.5",
+   "withheld_recall": 0.65212,
+   "benign_fpr": 0.000733,
+   "auc": 0.93774
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "MLP @1%",
+   "withheld_recall": 0.926032,
+   "benign_fpr": 0.010822,
+   "auc": 0.93774
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "MLP @tree10 FPR",
+   "withheld_recall": 0.807411,
+   "benign_fpr": 0.000507,
+   "auc": 0.93774
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "random forest 50x10 @0.5",
+   "withheld_recall": 0.68817,
+   "benign_fpr": 0.00062,
+   "auc": 0.998879
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "random forest 50x10 @1%",
+   "withheld_recall": 0.999877,
+   "benign_fpr": 0.012625,
+   "auc": 0.998879
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "tree depth 10 @0.5",
+   "withheld_recall": 0.568214,
+   "benign_fpr": 0.000639,
+   "auc": 0.783892
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "tree depth 10 @1%",
+   "withheld_recall": 0.569199,
+   "benign_fpr": 0.002442,
+   "auc": 0.783892
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "tree depth 14 @0.5",
+   "withheld_recall": 0.568424,
+   "benign_fpr": 0.000395,
+   "auc": 0.784015
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "tree depth 14 @1%",
+   "withheld_recall": 0.568424,
+   "benign_fpr": 0.000395,
+   "auc": 0.784015
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "tree depth 6 @0.5",
+   "withheld_recall": 0.570085,
+   "benign_fpr": 0.001015,
+   "auc": 0.839003
+  },
+  {
+   "dataset": "N-BaIoT",
+   "group": "volumetric/botnet",
+   "model": "tree depth 6 @1%",
+   "withheld_recall": 0.570085,
+   "benign_fpr": 0.001127,
+   "auc": 0.839003
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "MLP @0.5",
+   "withheld_recall": 0.271713,
+   "benign_fpr": 0.000326,
+   "auc": 0.567147
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "MLP @1%",
+   "withheld_recall": 0.340076,
+   "benign_fpr": 0.009923,
+   "auc": 0.567147
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "MLP @tree10 FPR",
+   "withheld_recall": 0.202676,
+   "benign_fpr": 0.0,
+   "auc": 0.567147
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "random forest 50x10 @0.5",
+   "withheld_recall": 0.332242,
+   "benign_fpr": 0.0,
+   "auc": 0.718184
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "random forest 50x10 @1%",
+   "withheld_recall": 0.394014,
+   "benign_fpr": 0.010867,
+   "auc": 0.718184
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "tree depth 10 @0.5",
+   "withheld_recall": 0.246744,
+   "benign_fpr": 8.6e-05,
+   "auc": 0.527348
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "tree depth 10 @1%",
+   "withheld_recall": 0.285967,
+   "benign_fpr": 0.003743,
+   "auc": 0.527348
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "tree depth 14 @0.5",
+   "withheld_recall": 0.285194,
+   "benign_fpr": 0.000258,
+   "auc": 0.529222
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "tree depth 14 @1%",
+   "withheld_recall": 0.285194,
+   "benign_fpr": 0.006438,
+   "auc": 0.529222
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "tree depth 6 @0.5",
+   "withheld_recall": 0.243152,
+   "benign_fpr": 0.000412,
+   "auc": 0.686335
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "stealthy",
+   "model": "tree depth 6 @1%",
+   "withheld_recall": 0.243152,
+   "benign_fpr": 0.000412,
+   "auc": 0.686335
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "MLP @0.5",
+   "withheld_recall": 0.943093,
+   "benign_fpr": 0.00582,
+   "auc": 0.996183
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "MLP @1%",
+   "withheld_recall": 0.976088,
+   "benign_fpr": 0.011245,
+   "auc": 0.996183
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "MLP @tree10 FPR",
+   "withheld_recall": 0.345676,
+   "benign_fpr": 0.000137,
+   "auc": 0.996183
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "random forest 50x10 @0.5",
+   "withheld_recall": 0.994611,
+   "benign_fpr": 2.6e-05,
+   "auc": 0.999807
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "random forest 50x10 @1%",
+   "withheld_recall": 0.999473,
+   "benign_fpr": 0.009374,
+   "auc": 0.999807
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "tree depth 10 @0.5",
+   "withheld_recall": 0.998769,
+   "benign_fpr": 8.6e-05,
+   "auc": 0.999397
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "tree depth 10 @1%",
+   "withheld_recall": 0.999116,
+   "benign_fpr": 0.001717,
+   "auc": 0.999397
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "tree depth 14 @0.5",
+   "withheld_recall": 0.999197,
+   "benign_fpr": 0.000103,
+   "auc": 0.99946
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "tree depth 14 @1%",
+   "withheld_recall": 0.999199,
+   "benign_fpr": 0.00582,
+   "auc": 0.99946
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "tree depth 6 @0.5",
+   "withheld_recall": 0.989752,
+   "benign_fpr": 0.00018,
+   "auc": 0.999499
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "group": "volumetric/botnet",
+   "model": "tree depth 6 @1%",
+   "withheld_recall": 0.989754,
+   "benign_fpr": 0.003039,
+   "auc": 0.999499
+  }
+ ],
+ "S1_tests": [
+  {
+   "dataset": "N-BaIoT",
+   "held": "gafgyt->mirai",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 50000,
+   "recall_a": 0.55762,
+   "recall_b": 0.61336,
+   "diff": -0.05574,
+   "ci_lo": -0.06162,
+   "ci_hi": -0.0501,
+   "mcnemar_a_only": 8430,
+   "mcnemar_b_only": 11217,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "N-BaIoT",
+   "held": "gafgyt->mirai",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 50000,
+   "recall_a": 0.55998,
+   "recall_b": 0.83998,
+   "diff": -0.28,
+   "ci_lo": -0.284521,
+   "ci_hi": -0.275419,
+   "mcnemar_a_only": 1270,
+   "mcnemar_b_only": 15270,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "N-BaIoT",
+   "held": "gafgyt->mirai",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 50000,
+   "recall_a": 0.55762,
+   "recall_b": 0.78176,
+   "diff": -0.22414,
+   "ci_lo": -0.22904,
+   "ci_hi": -0.219519,
+   "mcnemar_a_only": 2947,
+   "mcnemar_b_only": 14154,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "N-BaIoT",
+   "held": "mirai->gafgyt",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 50000,
+   "recall_a": 0.5773,
+   "recall_b": 0.8697,
+   "diff": -0.2924,
+   "ci_lo": -0.298225,
+   "ci_hi": -0.286815,
+   "mcnemar_a_only": 6302,
+   "mcnemar_b_only": 20922,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "N-BaIoT",
+   "held": "mirai->gafgyt",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 50000,
+   "recall_a": 0.5773,
+   "recall_b": 0.9952,
+   "diff": -0.4179,
+   "ci_lo": -0.42238,
+   "ci_hi": -0.413738,
+   "mcnemar_a_only": 201,
+   "mcnemar_b_only": 21096,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "N-BaIoT",
+   "held": "mirai->gafgyt",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 50000,
+   "recall_a": 0.5773,
+   "recall_b": 0.45094,
+   "diff": 0.12636,
+   "ci_lo": 0.123239,
+   "ci_hi": 0.12916,
+   "mcnemar_a_only": 6321,
+   "mcnemar_b_only": 3,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "ddos",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 50000,
+   "recall_a": 0.99998,
+   "recall_b": 0.977,
+   "diff": 0.02298,
+   "ci_lo": 0.02164,
+   "ci_hi": 0.024321,
+   "mcnemar_a_only": 1150,
+   "mcnemar_b_only": 1,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "ddos",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 50000,
+   "recall_a": 0.99998,
+   "recall_b": 0.9937,
+   "diff": 0.00628,
+   "ci_lo": 0.005599,
+   "ci_hi": 0.00696,
+   "mcnemar_a_only": 315,
+   "mcnemar_b_only": 1,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "ddos",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 50000,
+   "recall_a": 0.99998,
+   "recall_b": 0.87804,
+   "diff": 0.12194,
+   "ci_lo": 0.118979,
+   "ci_hi": 0.12482,
+   "mcnemar_a_only": 6098,
+   "mcnemar_b_only": 1,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "dos",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 50000,
+   "recall_a": 0.99372,
+   "recall_b": 0.99998,
+   "diff": -0.00626,
+   "ci_lo": -0.0069,
+   "ci_hi": -0.0056,
+   "mcnemar_a_only": 0,
+   "mcnemar_b_only": 313,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "dos",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 50000,
+   "recall_a": 0.9955,
+   "recall_b": 0.99998,
+   "diff": -0.00448,
+   "ci_lo": -0.005041,
+   "ci_hi": -0.00392,
+   "mcnemar_a_only": 0,
+   "mcnemar_b_only": 224,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "dos",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 50000,
+   "recall_a": 0.99372,
+   "recall_b": 0.9999,
+   "diff": -0.00618,
+   "ci_lo": -0.006821,
+   "ci_hi": -0.005539,
+   "mcnemar_a_only": 3,
+   "mcnemar_b_only": 312,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "mirai",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 50000,
+   "recall_a": 0.99328,
+   "recall_b": 0.9988,
+   "diff": -0.00552,
+   "ci_lo": -0.0062,
+   "ci_hi": -0.0048,
+   "mcnemar_a_only": 26,
+   "mcnemar_b_only": 302,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "mirai",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 50000,
+   "recall_a": 0.99328,
+   "recall_b": 0.99886,
+   "diff": -0.00558,
+   "ci_lo": -0.00626,
+   "ci_hi": -0.00486,
+   "mcnemar_a_only": 25,
+   "mcnemar_b_only": 304,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "mirai",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 50000,
+   "recall_a": 0.99328,
+   "recall_b": 0.9986,
+   "diff": -0.00532,
+   "ci_lo": -0.00602,
+   "ci_hi": -0.004599,
+   "mcnemar_a_only": 32,
+   "mcnemar_b_only": 298,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "recon",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 9093,
+   "recall_a": 0.242604,
+   "recall_b": 0.252502,
+   "diff": -0.009898,
+   "ci_lo": -0.019795,
+   "ci_hi": 0.000115,
+   "mcnemar_a_only": 1118,
+   "mcnemar_b_only": 1208,
+   "mcnemar_p": 0.06496
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "recon",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 9093,
+   "recall_a": 0.242604,
+   "recall_b": 0.358957,
+   "diff": -0.116353,
+   "ci_lo": -0.127246,
+   "ci_hi": -0.105339,
+   "mcnemar_a_only": 908,
+   "mcnemar_b_only": 1966,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "recon",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 9093,
+   "recall_a": 0.242604,
+   "recall_b": 0.139888,
+   "diff": 0.102716,
+   "ci_lo": 0.091606,
+   "ci_hi": 0.113277,
+   "mcnemar_a_only": 1787,
+   "mcnemar_b_only": 853,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "spoofing",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 12567,
+   "recall_a": 0.130739,
+   "recall_b": 0.081722,
+   "diff": 0.049017,
+   "ci_lo": 0.042411,
+   "ci_hi": 0.055701,
+   "mcnemar_a_only": 1230,
+   "mcnemar_b_only": 614,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "spoofing",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 12567,
+   "recall_a": 0.130739,
+   "recall_b": 0.140686,
+   "diff": -0.009947,
+   "ci_lo": -0.016951,
+   "ci_hi": -0.002785,
+   "mcnemar_a_only": 991,
+   "mcnemar_b_only": 1116,
+   "mcnemar_p": 0.006891
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "spoofing",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 12567,
+   "recall_a": 0.130739,
+   "recall_b": 0.017347,
+   "diff": 0.113392,
+   "ci_lo": 0.107182,
+   "ci_hi": 0.119281,
+   "mcnemar_a_only": 1500,
+   "mcnemar_b_only": 75,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "web",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 625,
+   "recall_a": 0.48,
+   "recall_b": 0.024,
+   "diff": 0.456,
+   "ci_lo": 0.416,
+   "ci_hi": 0.4976,
+   "mcnemar_a_only": 294,
+   "mcnemar_b_only": 9,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "web",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 625,
+   "recall_a": 0.4848,
+   "recall_b": 0.1008,
+   "diff": 0.384,
+   "ci_lo": 0.3376,
+   "ci_hi": 0.432,
+   "mcnemar_a_only": 276,
+   "mcnemar_b_only": 36,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "web",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 625,
+   "recall_a": 0.48,
+   "recall_b": 0.0352,
+   "diff": 0.4448,
+   "ci_lo": 0.4064,
+   "ci_hi": 0.4864,
+   "mcnemar_a_only": 291,
+   "mcnemar_b_only": 13,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "bruteforce",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 346,
+   "recall_a": 0.5,
+   "recall_b": 0.023121,
+   "diff": 0.476879,
+   "ci_lo": 0.421965,
+   "ci_hi": 0.528902,
+   "mcnemar_a_only": 165,
+   "mcnemar_b_only": 0,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "bruteforce",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 346,
+   "recall_a": 0.50289,
+   "recall_b": 0.037572,
+   "diff": 0.465318,
+   "ci_lo": 0.410405,
+   "ci_hi": 0.520231,
+   "mcnemar_a_only": 162,
+   "mcnemar_b_only": 1,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "CICIoT2023",
+   "held": "bruteforce",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 346,
+   "recall_a": 0.5,
+   "recall_b": 0.020231,
+   "diff": 0.479769,
+   "ci_lo": 0.427673,
+   "ci_hi": 0.531792,
+   "mcnemar_a_only": 166,
+   "mcnemar_b_only": 0,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "ddos",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 50000,
+   "recall_a": 0.99952,
+   "recall_b": 0.00044,
+   "diff": 0.99908,
+   "ci_lo": 0.9988,
+   "ci_hi": 0.99932,
+   "mcnemar_a_only": 49954,
+   "mcnemar_b_only": 0,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "ddos",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 50000,
+   "recall_a": 0.99952,
+   "recall_b": 0.99528,
+   "diff": 0.00424,
+   "ci_lo": 0.003679,
+   "ci_hi": 0.00482,
+   "mcnemar_a_only": 214,
+   "mcnemar_b_only": 2,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "ddos",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 50000,
+   "recall_a": 0.99952,
+   "recall_b": 0.99526,
+   "diff": 0.00426,
+   "ci_lo": 0.0037,
+   "ci_hi": 0.00482,
+   "mcnemar_a_only": 214,
+   "mcnemar_b_only": 1,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "dos",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 50000,
+   "recall_a": 0.99784,
+   "recall_b": 0.67282,
+   "diff": 0.32502,
+   "ci_lo": 0.32078,
+   "ci_hi": 0.32916,
+   "mcnemar_a_only": 16265,
+   "mcnemar_b_only": 14,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "dos",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 50000,
+   "recall_a": 0.99856,
+   "recall_b": 0.98994,
+   "diff": 0.00862,
+   "ci_lo": 0.00774,
+   "ci_hi": 0.00952,
+   "mcnemar_a_only": 455,
+   "mcnemar_b_only": 24,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "dos",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 50000,
+   "recall_a": 0.99784,
+   "recall_b": 0.90194,
+   "diff": 0.0959,
+   "ci_lo": 0.0932,
+   "ci_hi": 0.09836,
+   "mcnemar_a_only": 4819,
+   "mcnemar_b_only": 24,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "recon",
+   "comparison": "tree depth 10 @0.5 vs MLP @tree10 FPR",
+   "n_rows": 50000,
+   "recall_a": 0.24618,
+   "recall_b": 0.27796,
+   "diff": -0.03178,
+   "ci_lo": -0.034781,
+   "ci_hi": -0.028639,
+   "mcnemar_a_only": 2393,
+   "mcnemar_b_only": 3982,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "recon",
+   "comparison": "tree depth 10 @1% vs MLP @1%",
+   "n_rows": 50000,
+   "recall_a": 0.28596,
+   "recall_b": 0.36578,
+   "diff": -0.07982,
+   "ci_lo": -0.08236,
+   "ci_hi": -0.07728,
+   "mcnemar_a_only": 143,
+   "mcnemar_b_only": 4134,
+   "mcnemar_p": 0.0
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "held": "recon",
+   "comparison": "tree depth 10 @0.5 vs MLP @0.5",
+   "n_rows": 50000,
+   "recall_a": 0.24618,
+   "recall_b": 0.31158,
+   "diff": -0.0654,
+   "ci_lo": -0.068021,
+   "ci_hi": -0.062799,
+   "mcnemar_a_only": 712,
+   "mcnemar_b_only": 3982,
+   "mcnemar_p": 0.0
+  }
+ ],
+ "e5_validity": [
+  {
+   "dataset": "N-BaIoT, 20 features",
+   "method": "saliency",
+   "n_features": 20,
+   "rows": 2000,
+   "model_rand_spearman": 0.055824,
+   "model_rand_top1": 0.0507,
+   "data_rand_spearman": 0.195809,
+   "data_rand_top1": 0.3995,
+   "chance_top1": 0.05,
+   "null_abs_spearman": 0.183047,
+   "permuted_label_val_acc": 0.454975,
+   "device_macs_per_row": 6720,
+   "deletion_auc": 0.072912,
+   "insertion_auc": 0.814578,
+   "top5_drop": 0.995534,
+   "random5_drop": 0.303106,
+   "top5_ratio": 3.284439
+  },
+  {
+   "dataset": "N-BaIoT, 20 features",
+   "method": "gradxinput",
+   "n_features": 20,
+   "rows": 2000,
+   "model_rand_spearman": 0.716949,
+   "model_rand_top1": 0.2804,
+   "data_rand_spearman": 0.747962,
+   "data_rand_top1": 0.2875,
+   "chance_top1": 0.05,
+   "null_abs_spearman": 0.183047,
+   "permuted_label_val_acc": 0.454975,
+   "device_macs_per_row": 6720,
+   "deletion_auc": 0.119486,
+   "insertion_auc": 0.82998,
+   "top5_drop": 0.940372,
+   "random5_drop": 0.303106,
+   "top5_ratio": 3.102448
+  },
+  {
+   "dataset": "N-BaIoT, 20 features",
+   "method": "integrated_gradients",
+   "n_features": 20,
+   "rows": 2000,
+   "model_rand_spearman": 0.683681,
+   "model_rand_top1": 0.3698,
+   "data_rand_spearman": 0.727489,
+   "data_rand_top1": 0.562,
+   "chance_top1": 0.05,
+   "null_abs_spearman": 0.183047,
+   "permuted_label_val_acc": 0.454975,
+   "device_macs_per_row": 215040,
+   "deletion_auc": 0.05762,
+   "insertion_auc": 0.881588,
+   "top5_drop": 0.998561,
+   "random5_drop": 0.303106,
+   "top5_ratio": 3.294425
+  }
+ ],
+ "s2_f20_validity": [
+  {
+   "test": "stability, 1% noise",
+   "rows": 1000,
+   "spearman_mean": 0.978332,
+   "spearman_sd": 0.036883,
+   "rows_rho_1": 524,
+   "top1_kept": 0.912
+  }
+ ],
+ "s3_transfer": [
+  {
+   "eps": 0.1,
+   "rows": 5000,
+   "clean_recall": 0.999,
+   "whitebox_recall": 0.6246,
+   "transfer_recall": 0.632,
+   "surrogate_whitebox_recall": 0.6316
+  },
+  {
+   "eps": 0.2,
+   "rows": 5000,
+   "clean_recall": 0.999,
+   "whitebox_recall": 0.5706,
+   "transfer_recall": 0.5828,
+   "surrogate_whitebox_recall": 0.5624
+  },
+  {
+   "eps": 0.3,
+   "rows": 5000,
+   "clean_recall": 0.999,
+   "whitebox_recall": 0.5266,
+   "transfer_recall": 0.5474,
+   "surrogate_whitebox_recall": 0.5074
+  },
+  {
+   "eps": 0.5,
+   "rows": 5000,
+   "clean_recall": 0.999,
+   "whitebox_recall": 0.4302,
+   "transfer_recall": 0.4678,
+   "surrogate_whitebox_recall": 0.3894
+  }
+ ],
+ "s3_xai_under_attack": [
+  {
+   "eps": 0.1,
+   "group": "evaded (verdict flipped)",
+   "rows": 1872,
+   "spearman_mean": 0.77721,
+   "top1_kept": 0.058761
+  },
+  {
+   "eps": 0.1,
+   "group": "still detected",
+   "rows": 3123,
+   "spearman_mean": 0.923685,
+   "top1_kept": 0.966058
+  },
+  {
+   "eps": 0.2,
+   "group": "evaded (verdict flipped)",
+   "rows": 2142,
+   "spearman_mean": 0.734313,
+   "top1_kept": 0.154062
+  },
+  {
+   "eps": 0.2,
+   "group": "still detected",
+   "rows": 2853,
+   "spearman_mean": 0.851167,
+   "top1_kept": 0.897652
+  },
+  {
+   "eps": 0.3,
+   "group": "evaded (verdict flipped)",
+   "rows": 2362,
+   "spearman_mean": 0.488969,
+   "top1_kept": 0.207875
+  },
+  {
+   "eps": 0.3,
+   "group": "still detected",
+   "rows": 2633,
+   "spearman_mean": 0.770985,
+   "top1_kept": 0.854918
+  },
+  {
+   "eps": 0.5,
+   "group": "evaded (verdict flipped)",
+   "rows": 2844,
+   "spearman_mean": 0.59087,
+   "top1_kept": 0.303446
+  },
+  {
+   "eps": 0.5,
+   "group": "still detected",
+   "rows": 2151,
+   "spearman_mean": 0.569839,
+   "top1_kept": 0.689447
+  }
+ ],
+ "s4_near_duplicates": [
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld ddos",
+   "sig_digits": 3,
+   "space": "selected30",
+   "rows": 875593,
+   "near_seen_pct": 2.0736,
+   "near_seen_attack_pct": 2.0736,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld ddos",
+   "sig_digits": 2,
+   "space": "selected30",
+   "rows": 875593,
+   "near_seen_pct": 21.8533,
+   "near_seen_attack_pct": 21.8533,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld dos",
+   "sig_digits": 3,
+   "space": "selected29",
+   "rows": 208034,
+   "near_seen_pct": 3.7869,
+   "near_seen_attack_pct": 3.7869,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld dos",
+   "sig_digits": 2,
+   "space": "selected29",
+   "rows": 208034,
+   "near_seen_pct": 40.3266,
+   "near_seen_attack_pct": 40.3266,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld mirai",
+   "sig_digits": 3,
+   "space": "selected27",
+   "rows": 67449,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld mirai",
+   "sig_digits": 2,
+   "space": "selected27",
+   "rows": 67449,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld recon",
+   "sig_digits": 3,
+   "space": "selected30",
+   "rows": 9093,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld recon",
+   "sig_digits": 2,
+   "space": "selected30",
+   "rows": 9093,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld spoofing",
+   "sig_digits": 3,
+   "space": "selected30",
+   "rows": 12567,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld spoofing",
+   "sig_digits": 2,
+   "space": "selected30",
+   "rows": 12567,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld web",
+   "sig_digits": 3,
+   "space": "selected28",
+   "rows": 625,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld web",
+   "sig_digits": 2,
+   "space": "selected28",
+   "rows": 625,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld bruteforce",
+   "sig_digits": 3,
+   "space": "selected28",
+   "rows": 346,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "CICIoT2023",
+   "protocol": "leave-one-family-out",
+   "part": "withheld bruteforce",
+   "sig_digits": 2,
+   "space": "selected28",
+   "rows": 346,
+   "near_seen_pct": 0.0,
+   "near_seen_attack_pct": 0.0,
+   "near_seen_benign_pct": 0.0,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "protocol": "random split",
+   "part": "15% test",
+   "sig_digits": 3,
+   "space": "selected26",
+   "rows": 150000,
+   "near_seen_pct": 96.772,
+   "near_seen_attack_pct": NaN,
+   "near_seen_benign_pct": NaN,
+   "exact_seen_pct": 86.1193
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "protocol": "random split",
+   "part": "15% test",
+   "sig_digits": 2,
+   "space": "selected26",
+   "rows": 150000,
+   "near_seen_pct": 98.324,
+   "near_seen_attack_pct": NaN,
+   "near_seen_benign_pct": NaN,
+   "exact_seen_pct": 86.1193
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "protocol": "leave-one-family-out",
+   "part": "withheld ddos",
+   "sig_digits": 3,
+   "space": "selected24",
+   "rows": 410033,
+   "near_seen_pct": 3.1349,
+   "near_seen_attack_pct": 3.1344,
+   "near_seen_benign_pct": 0.0005,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "protocol": "leave-one-family-out",
+   "part": "withheld dos",
+   "sig_digits": 3,
+   "space": "selected23",
+   "rows": 392341,
+   "near_seen_pct": 21.7028,
+   "near_seen_attack_pct": 21.7023,
+   "near_seen_benign_pct": 0.0005,
+   "exact_seen_pct": NaN
+  },
+  {
+   "dataset": "NF-BoT-IoT-v2",
+   "protocol": "leave-one-family-out",
+   "part": "withheld recon",
+   "sig_digits": 3,
+   "space": "selected20",
+   "rows": 68122,
+   "near_seen_pct": 1.4386,
+   "near_seen_attack_pct": 1.396,
+   "near_seen_benign_pct": 0.0426,
+   "exact_seen_pct": NaN
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+dataset,check,got,expected,match
+N-BaIoT,streams,89,89,True
+N-BaIoT,rows in the full dataset,7062606,7062606,True
+N-BaIoT,NB16 sample rows,587213,587213,True
+N-BaIoT,NB16 random split,"(411049, 88082, 88082)","(411049, 88082, 88082)",True
+N-BaIoT,NB11 split train/test,"(378000, 81000)","(378000, 81000)",True
+CICIoT2023,NB21 rows loaded,1242057,1242057,True
+CICIoT2023,NB25 rows loaded,1202079,1202079,True
+CICIoT2023,NB25 benign split,"(19860, 4256, 4256)","(19860, 4256, 4256)",True
+NF-BoT-IoT-v2,rows in the parquet,30420086,30420086,True
+NF-v2 (shared schema),NF-BoT-IoT-v2 rows,400000,400000,True
+NF-v2 (shared schema),NF-UNSW-NB15-v2 rows,400000,400000,True
+NF-v2 (shared schema),NF-ToN-IoT-v2 rows,400000,400000,True
+NF-v2 (shared schema),NF-CSE-CIC-IDS2018-v2 rows,400000,400000,True

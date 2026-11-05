@@ -1,0 +1,14 @@
+GLIMPSE stream check | model 18f | 4000 rows | stream_4000_18f.csv | 2026-11-05 19:52
+host reference           : computed from the .h files in C:\College\Sem Registry\Sem 5\Deep Learning\Project\04_Firmware\glimpse_board_v2
+verdicts agree with host : 4000/4000
+top-1 feature agrees     : 4000/4000
+max |p_board - p_host|   : 2.44e-07
+board vs labels          : TP 3669  FP 15  FN 1  TN 315
+recall                   : 0.9997
+benign false-alarm rate  : 0.0455  (15 of 330)
+explained pass on board  : mean 174.62 us, median 172.23, p99 186.21, max 701.55
+tree verdicts agree      : 4000/4000, max |dp| 4.03e-08
+tree vs labels           : recall 0.9992, false-alarm rate 0.0000
+tree on board            : mean 0.85 us, max 11.70
+board counters           : REPORT,4000,3669,15,1,315
+row log                  : logs\stream_18f_20261105_195219.csv

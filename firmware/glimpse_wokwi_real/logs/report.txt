@@ -1,0 +1,6 @@
+# log_stream.py REPORT 2026-10-19 19:57:57
+
+---- GLIMPSE on-device evaluation (real N-BaIoT rows) ----
+N=4005  TP=3591 TN=384 FP=19 FN=11
+accuracy=99.25%  recall=99.69%  benignFPR=4.71%  precision=99.47%  F1=99.58%
+----------------------------------------------------------

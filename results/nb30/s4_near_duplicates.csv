@@ -1,0 +1,20 @@
+dataset,protocol,part,sig_digits,space,rows,near_seen_pct,near_seen_attack_pct,near_seen_benign_pct,exact_seen_pct
+CICIoT2023,leave-one-family-out,withheld ddos,3,selected30,875593,2.0736,2.0736,0.0,
+CICIoT2023,leave-one-family-out,withheld ddos,2,selected30,875593,21.8533,21.8533,0.0,
+CICIoT2023,leave-one-family-out,withheld dos,3,selected29,208034,3.7869,3.7869,0.0,
+CICIoT2023,leave-one-family-out,withheld dos,2,selected29,208034,40.3266,40.3266,0.0,
+CICIoT2023,leave-one-family-out,withheld mirai,3,selected27,67449,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld mirai,2,selected27,67449,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld recon,3,selected30,9093,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld recon,2,selected30,9093,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld spoofing,3,selected30,12567,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld spoofing,2,selected30,12567,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld web,3,selected28,625,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld web,2,selected28,625,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld bruteforce,3,selected28,346,0.0,0.0,0.0,
+CICIoT2023,leave-one-family-out,withheld bruteforce,2,selected28,346,0.0,0.0,0.0,
+NF-BoT-IoT-v2,random split,15% test,3,selected26,150000,96.772,,,86.1193
+NF-BoT-IoT-v2,random split,15% test,2,selected26,150000,98.324,,,86.1193
+NF-BoT-IoT-v2,leave-one-family-out,withheld ddos,3,selected24,410033,3.1349,3.1344,0.0005,
+NF-BoT-IoT-v2,leave-one-family-out,withheld dos,3,selected23,392341,21.7028,21.7023,0.0005,
+NF-BoT-IoT-v2,leave-one-family-out,withheld recon,3,selected20,68122,1.4386,1.396,0.0426,

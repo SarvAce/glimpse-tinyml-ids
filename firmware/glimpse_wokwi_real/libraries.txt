@@ -1,0 +1,5 @@
+esp-tflite-micro
+Adafruit SH110X
+Adafruit GFX Library
+Adafruit BusIO
+Adafruit INA219
