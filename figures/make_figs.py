@@ -88,7 +88,7 @@ def fig_cost():
         b.barh(i, f_ - 5, height=0.52, color=C1, zorder=3); b.barh(i, b_ - 5, left=f_, height=0.52, color=C2, zorder=3)
         b.text(f_ + b_ + 15, i, f"{f_ + b_:.0f}", va="center", fontsize=7, color=INK)
     b.set_yticks(range(len(m))); b.set_yticklabels([x[0] for x in m[::-1]]); b.set_xlim(0, 860)
-    b.set_xlabel("Explained pass (µs)"); grid(b, "x"); b.set_title("(b) First pass after a reset")
+    b.set_xlabel("Explained verdict (µs)"); grid(b, "x"); b.set_title("(b) First pass after a reset")
     # charge per inference: mean of three rounds (20 f.: mean of two battery runs, which differ by < 0.5 %)
     q = {"18 features": dict(det=(6.030, 2.135), xai=(12.839, 4.380)),
          "20 features": dict(det=(6.219, 2.203), xai=(13.326, 4.583))}
@@ -102,7 +102,7 @@ def fig_cost():
         c.text(xi + 0.2, q[m_]["xai"][0] + 0.6, f"×{q[m_]['xai'][0] / q[m_]['det'][0]:.2f}", ha="center", fontsize=7, color=INK)
     c.set_xticks(x); c.set_xticklabels(list(q)); c.set_ylabel("Charge per inference (µC)"); c.set_ylim(0, 16.5); grid(c)
     c.legend(handles=[Patch(color=C1, label="Verdict"), Patch(color=C2, label="Verdict + saliency"),
-                      Patch(color=MUTED, label="Above idle"), Patch(color=MUTED, alpha=0.35, label="Idle share")],
+                      Patch(color=MUTED, label="Above idle (darker)"), Patch(color=MUTED, alpha=0.35, label="Idle share (lighter)")],
              loc="upper center", bbox_to_anchor=(0.42, -0.2), ncol=2, handlelength=1.0, columnspacing=0.9)
     c.set_title("(c) Supply charge")
     save(fig, "fig_cost.pdf")
@@ -138,7 +138,7 @@ def fig_setup():
     ax.text(25, 2.6, "battery −  to  board GND", ha="left", va="bottom", fontsize=6.3, color=INK2)
     ax.legend(handles=[Line2D([], [], color=C1, lw=1.1, label="data (USB, I²C)"),
                        Line2D([], [], color=C2, lw=1.6, label="supply path, energy runs")],
-              loc="lower right", bbox_to_anchor=(1.0, -0.03), ncol=1, handlelength=1.8)
+              loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, handlelength=1.8)
     save(fig, "fig_setup.pdf")
 
 # ---------------------------------------------------------------- Fig. validity
@@ -151,7 +151,7 @@ def fig_validity():
     data = [0.780, 0.610, -0.110, xai["data_randomisation"]["spearman_mean"]]
     x = np.arange(4); w = 0.36
     a.axhspan(-0.15, 0.15, color="#f0efec", zorder=0)
-    a.text(-0.45, -0.21, "valid: ≈ 0", fontsize=6.5, color=INK2, ha="left", va="bottom")
+    a.text(-0.45, -0.21, "passes: ≈ 0", fontsize=6.5, color=INK2, ha="left", va="bottom")
     a.bar(x - w / 2 - 0.01, model, w, color=C1, zorder=3, label="Model randomisation")
     a.bar(x + w / 2 + 0.01, data, w, color=C2, zorder=3, label="Data randomisation")
     a.axhline(0, color=AXIS, linewidth=0.6, zorder=2)
@@ -194,11 +194,11 @@ def fig_duplicates():
     fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.45), sharey=True, gridspec_kw={"wspace": 0.30})
     for ax, ca, cu, xl in ((a, "ra", "ru", "Attack recall"), (b, "fa", "fu", "Benign false-positive rate (log)")):
         for y, row in d.iterrows():
-            ax.plot([row[ca], row[cu]], [y, y], color=AXIS, linewidth=1.4, zorder=2)
-        ax.scatter(d[ca], d.index, s=22, color=C1, zorder=3, edgecolor="white", linewidth=0.8, label="All test rows")
-        ax.scatter(d[cu], d.index, s=22, color=C2, zorder=4, edgecolor="white", linewidth=0.8, label="Never-seen test rows")
+            ax.plot([row[ca], row[cu]], [y + 0.13, y - 0.13], color=AXIS, linewidth=1.2, zorder=2)
+        ax.scatter(d[ca], d.index + 0.13, s=20, marker="o", color=C1, zorder=3, edgecolor="white", linewidth=0.6, label="All test rows")
+        ax.scatter(d[cu], d.index - 0.13, s=24, marker="^", color=C2, zorder=4, edgecolor="white", linewidth=0.6, label="Never-seen test rows")
         ax.set_xlabel(xl); grid(ax, "x")
-    a.set_yticks(d.index); a.set_yticklabels(d.lab, fontsize=6.6)
+    a.set_yticks(d.index); a.set_yticklabels(d.lab, fontsize=7)
     a.set_xlim(0.83, 1.004); a.set_xticks([0.85, 0.90, 0.95, 1.00])
     b.set_xscale("log"); b.set_xlim(3e-4, 0.2)
     a.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.07), ncol=2, handletextpad=0.3)
@@ -211,7 +211,7 @@ def fig_lofo():
     arms = pd.read_csv(os.path.join(R, "nb25", "ciciot2023_shortcut_arms.csv"))
     A = arms[arms.arm == "A_baseline"]
     fams = ["ddos", "dos", "mirai", "recon", "spoofing", "web", "bruteforce"]
-    names = {"ddos": "DDoS", "dos": "DoS", "mirai": "Mirai", "recon": "Recon", "spoofing": "Spoofing", "web": "Web", "bruteforce": "Brute\nforce"}
+    names = {"ddos": "DDoS", "dos": "DoS", "mirai": "Mirai", "recon": "Recon.", "spoofing": "Spoof.", "web": "Web", "bruteforce": "Brute\nforce"}
     vol = {"ddos", "dos", "mirai"}
     fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.85), gridspec_kw={"width_ratios": [7, 3.3], "wspace": 0.25}, sharey=True)
     for i, f in enumerate(fams):
@@ -306,7 +306,7 @@ def fig_adversarial():
     ax.text(0.205, 0.53, "training\nbudget", fontsize=6.5, color=INK2, va="bottom")
     ax.set_xlabel("L∞ budget ε (standardised feature units)"); ax.set_ylabel("Attack recall under evasion")
     ax.set_ylim(0.5, 1.02); grid(ax, "both")
-    ax.legend(handles=[Line2D([], [], color=C1, linewidth=1.4, label="Standard"), Line2D([], [], color=C2, linewidth=1.4, label="Adversarially trained"),
+    ax.legend(handles=[Line2D([], [], color=C1, linewidth=2.2, label="Standard"), Line2D([], [], color=C2, linewidth=2.2, label="Adversarially trained"),
                        Line2D([], [], color=INK2, linestyle="--", marker="s", markersize=3, label="FGSM"),
                        Line2D([], [], color=INK2, linestyle="-", marker="o", markersize=3, label="PGD-10")],
               loc="center left", bbox_to_anchor=(1.01, 0.5), ncol=1, handlelength=1.8)

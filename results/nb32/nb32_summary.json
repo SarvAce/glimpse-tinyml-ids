@@ -1,0 +1,263 @@
+{
+ "E2_conflict": {
+  "benign_test_with_attack_twin": 0.0,
+  "attack_test_with_benign_twin": 0.0,
+  "share_of_deployed_FPs_that_are_conflict_rows": 0.0
+ },
+ "E4_logreg": {
+  "fpr": 0.041753965878479495,
+  "recall": 0.9973761403697624,
+  "fp": 279.0,
+  "fn": 195.0,
+  "f1": 0.9968128025820333,
+  "auc": 0.9895432470924129,
+  "ap": 0.9990623473727445,
+  "brier": 0.016395501727766704,
+  "top_feature_every_row": "HH_L0.1_weight"
+ },
+ "E7": {
+  "draws": 10,
+  "sizes": [
+   20,
+   18,
+   19,
+   19,
+   20,
+   18,
+   19,
+   19,
+   18,
+   20
+  ],
+  "nogueira_phi": 0.6778,
+  "mean_jaccard": 0.5826,
+  "jaccard_to_deployed": [
+   0.727,
+   0.5,
+   0.423,
+   0.542,
+   0.652,
+   0.636,
+   0.48,
+   0.609,
+   0.333,
+   0.583
+  ],
+  "in_every_draw": [
+   "HH_L0.01_covariance",
+   "HH_L0.01_magnitude",
+   "HH_L0.01_pcc",
+   "HH_L0.1_covariance",
+   "HH_L1_pcc",
+   "HH_jit_L0.01_variance",
+   "HpHp_L0.01_covariance",
+   "HpHp_L0.01_pcc",
+   "HpHp_L0.01_weight"
+  ]
+ },
+ "E8": {
+  "spearman_n": 15,
+  "jaccard_pearson_spearman": 0.179,
+  "only_spearman": [
+   "HH_L0.1_pcc",
+   "HH_L3_pcc",
+   "HH_L5_pcc",
+   "HH_jit_L0.01_weight",
+   "HpHp_L0.1_pcc",
+   "HpHp_L1_pcc",
+   "HpHp_L3_pcc",
+   "HpHp_L3_std",
+   "HpHp_L5_covariance",
+   "HpHp_L5_pcc"
+  ],
+  "only_pearson": [
+   "HH_L0.01_covariance",
+   "HH_L0.01_magnitude",
+   "HH_L0.01_std",
+   "HH_L0.1_covariance",
+   "HH_L0.1_radius",
+   "HH_L0.1_weight",
+   "HH_L3_covariance",
+   "HH_jit_L0.01_variance",
+   "HH_jit_L3_variance",
+   "H_L1_variance",
+   "HpHp_L0.01_covariance",
+   "HpHp_L0.1_std",
+   "HpHp_L3_radius"
+  ]
+ },
+ "E9": {
+  "op_determinism": true,
+  "max_abs_weight_diff": 0.0
+ },
+ "E11_fixed_seed42": {
+  "epochs_run": 163,
+  "best_epoch": 148,
+  "cap_binds": false,
+  "train_s": 88.8,
+  "fpr": 0.025142173002095182,
+  "recall": 0.9997039748109475,
+  "fp": 168.0,
+  "fn": 22.0,
+  "f1": 0.9987229637993843,
+  "auc": 0.9971834845653323,
+  "ap": 0.999721930720481,
+  "brier": 0.002708706128459038,
+  "temperature": 0.5504352410577491
+ },
+ "verdicts": [
+  {
+   "id": "V0",
+   "question": "Does F1 hide the FPR cost of pruning at 0.70?",
+   "verdict": "YES",
+   "evidence": "FPR 0.0018 (0.95, 30 f) \u2192 0.0316 (0.70, 18 f), \u00d717.1; \u0394F1 0.0016",
+   "paper_action": "Replace 'costs 0.0016 F1' with the FPR cost; add the threshold-vs-FPR table (E0)."
+  },
+  {
+   "id": "V1a",
+   "question": "Does the original loop reproduce NB29's 18-feature FPR?",
+   "verdict": "REPRODUCED",
+   "evidence": "FPR 0.0318 \u00b1 0.0004 vs reference 0.0314",
+   "paper_action": "None."
+  },
+  {
+   "id": "V1b",
+   "question": "Does the 40-epoch cap bind in the original loop?",
+   "verdict": "YES",
+   "evidence": "cap binds in 60% of seeds; best epoch 34.0 of 37.0 run",
+   "paper_action": "Appendix C: report epochs run and best epoch; describe stopping as 'best-validation epoch within 40'."
+  },
+  {
+   "id": "V1-zero_bias",
+   "question": "Does 'zero_bias' change the deployed model?",
+   "verdict": "NO EFFECT",
+   "evidence": "\u0394FPR -0.0000 (thr 0.0020); \u0394recall -0.0000 (thr 0.0010); epochs 33, best 30",
+   "paper_action": "One line in Appendix C: tested, no effect (give \u0394); shipped weights stand."
+  },
+  {
+   "id": "V1-weighted_val",
+   "question": "Does 'weighted_val' change the deployed model?",
+   "verdict": "NO EFFECT",
+   "evidence": "\u0394FPR -0.0005 (thr 0.0020); \u0394recall +0.0000 (thr 0.0010); epochs 40, best 39",
+   "paper_action": "One line in Appendix C: tested, no effect (give \u0394); shipped weights stand."
+  },
+  {
+   "id": "V1-long",
+   "question": "Does 'long' change the deployed model?",
+   "verdict": "NO EFFECT",
+   "evidence": "\u0394FPR -0.0006 (thr 0.0020); \u0394recall +0.0001 (thr 0.0010); epochs 71, best 56",
+   "paper_action": "One line in Appendix C: tested, no effect (give \u0394); shipped weights stand."
+  },
+  {
+   "id": "V1-he_init",
+   "question": "Does 'he_init' change the deployed model?",
+   "verdict": "NO EFFECT",
+   "evidence": "\u0394FPR -0.0002 (thr 0.0020); \u0394recall -0.0001 (thr 0.0010); epochs 40, best 38",
+   "paper_action": "One line in Appendix C: tested, no effect (give \u0394); shipped weights stand."
+  },
+  {
+   "id": "V1-fixed",
+   "question": "Does 'fixed' change the deployed model?",
+   "verdict": "IMPROVES",
+   "evidence": "\u0394FPR -0.0057 (thr 0.0042); \u0394recall +0.0004 (thr 0.0010); epochs 140, best 128",
+   "paper_action": "Fixed loop is better: flash the E11 headers, re-run the NB30 board stream and the NB31 unused-row FPR test, update the paper's deployed numbers."
+  },
+  {
+   "id": "V2",
+   "question": "Is the FPR bias from the feature set (not variance / training)?",
+   "verdict": "NOT SHOWN",
+   "evidence": "|train\u2212test FPR| 0.0010; test FPR at 30% vs 100% data 0.0324 vs 0.0244; 0.0% of FPs are opposite-label twins; 0.00% of benign test rows have an attack twin",
+   "paper_action": "Do not claim the FPR is representational; report E2 numbers as they are."
+  },
+  {
+   "id": "V3",
+   "question": "Do width, dropout or L2 change FPR?",
+   "verdict": "NOT FLAT",
+   "evidence": "mean FPR across configs 0.0134\u20130.0309; smallest config within the rule of (64,32): ('(32, 16) do=0 l2=0', 1153)",
+   "paper_action": "Report the E3 table; the configuration with the lowest FPR is a candidate revision."
+  },
+  {
+   "id": "V4",
+   "question": "Does the MLP beat logistic regression in distribution?",
+   "verdict": "YES",
+   "evidence": "MLP FPR 0.0318 recall 0.9991 | LR FPR 0.0418 recall 0.9974",
+   "paper_action": "Add LR row to the in-distribution comparison."
+  },
+  {
+   "id": "V5",
+   "question": "Is the displayed probability miscalibrated enough to ship a temperature?",
+   "verdict": "SHIP T",
+   "evidence": "ECE raw 0.0200 \u2192 temperature 0.0006 (T\u22480.57); prior-corrected FPR 0.0403",
+   "paper_action": "Divide the logit by T on the board before the sigmoid (verdicts unchanged); report ECE before/after."
+  },
+  {
+   "id": "V6",
+   "question": "How many explanations can the deployed network give?",
+   "verdict": "REPORT",
+   "evidence": "3739 activation patterns on test rows (top-5 cover 36.8%); 2.6 distinct top features, modal 'H_L0.01_weight' on 61.0%; dead units h1/h2 0.0/0.0",
+   "paper_action": "Explains the board's two-valued top feature (Limitations, Explanations)."
+  },
+  {
+   "id": "V7",
+   "question": "How stable is the feature selection?",
+   "verdict": "MODERATE",
+   "evidence": "\u03a6 0.678, mean Jaccard 0.583, in every draw: 9 features",
+   "paper_action": "Report \u03a6 in Features and feature selection."
+  },
+  {
+   "id": "V8",
+   "question": "Do Pearson and Spearman pruning agree?",
+   "verdict": "DISAGREE",
+   "evidence": "Jaccard 0.179",
+   "paper_action": "Limitation: selection depends on the correlation measure."
+  },
+  {
+   "id": "V9",
+   "question": "Is training deterministic with op determinism on?",
+   "verdict": "YES",
+   "evidence": "max |\u0394w| 0.00e+00",
+   "paper_action": "Appendix C + repo: determinism on, TF/Keras versions."
+  },
+  {
+   "id": "V10",
+   "question": "Does a per-device AE (Meidan protocol) work?",
+   "verdict": "NO",
+   "evidence": "all115: AUC 0.9935, F1 0.909 at recall 0.833 / FPR 0.0097; deployed18: AUC 0.8996, F1 0.821 at recall 0.697 / FPR 0.0108",
+   "paper_action": "Keep the AE sentence, adding 'and also under the per-device protocol of Meidan et al. (NB32)'."
+  }
+ ],
+ "rules": {
+  "V0": "F1 hides the FPR cost of pruning: FPR at 0.70 \u2265 3 \u00d7 FPR at 0.95 while F1 differs by \u2264 0.003.",
+  "V1": "A training fix IMPROVES if it lowers FPR (or raises recall) by the rule above without worsening the other; WORSE is the mirror; both moving apart is a TRADE-OFF. Flash the board only on V1-fixed = IMPROVES.",
+  "V2": "Bias-limited (feature set) if |train FPR \u2212 test FPR| \u2264 0.005 and test FPR at 30% vs 100% of the data differ by \u2264 0.003.",
+  "V3": "Capacity/regularisation is flat if every configuration's FPR is within the rule above of (64, 32).",
+  "V4": "The MLP beats logistic regression if it is lower in FPR or higher in recall by the rule above, and not worse in the other.",
+  "V5": "Ship a temperature T if it lowers ECE by \u2265 50% and by \u2265 0.005 absolute.",
+  "V6": "Report only (activation patterns, dead units, distinct top features).",
+  "V7": "Stability bands on Nogueira's \u03a6 (kappa-style): \u2265 0.75 high, 0.40\u20130.75 moderate, < 0.40 low.",
+  "V8": "Pearson and Spearman pruning agree if their Jaccard overlap is \u2265 0.70.",
+  "V9": "Deterministic if two runs with the same seed give bit-identical weights.",
+  "V10": "The paper's AE sentence must change if a per-device AE (Meidan protocol) reaches pooled F1 \u2265 0.95 at the 99th-percentile threshold."
+ },
+ "meta": {
+  "smoke": false,
+  "quick": false,
+  "seeds_main": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "tf": "2.21.0",
+  "keras": "3.13.2",
+  "long_epochs": 200,
+  "long_patience": 15,
+  "minutes": 98.0
+ }
+}

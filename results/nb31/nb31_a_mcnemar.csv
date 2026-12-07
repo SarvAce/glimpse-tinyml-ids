@@ -1,0 +1,5 @@
+subset,a,b,n_benign,alarms_a_only,alarms_b_only,p_exact
+unused rows,deployed 18f MLP (flashed),20f revision MLP (flashed),457471,15720,380,0.0
+unused rows,deployed 18f MLP (flashed),"depth-10 tree, 18f (flashed)",457471,15864,149,0.0
+"unused, no exact copy of a sampled row",deployed 18f MLP (flashed),20f revision MLP (flashed),440073,15025,307,0.0
+"unused, no exact copy of a sampled row",deployed 18f MLP (flashed),"depth-10 tree, 18f (flashed)",440073,15134,128,0.0

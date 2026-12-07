@@ -30,6 +30,7 @@ GLIMPSE is a 3,329-parameter multilayer perceptron that detects IoT botnet traff
 | Supply charge, verdict / explained verdict | 6.03 / 12.84 µC | 6.22 / 13.33 µC |
 | Board vs host on 4,000 held-out rows (verdict, top feature) | 4,000 / 4,000 | 4,000 / 4,000 |
 | False alarms on the 330 benign rows of that stream | 15 | 0 |
+| False alarms on 457,471 benign rows outside every sample (flashed weights) | 3.48% | 0.13% |
 
 ![Cost of an explanation on the board](figures/fig_cost.png)
 
@@ -39,19 +40,23 @@ Other findings, with the notebooks behind them:
   - Gradient×Input and Integrated Gradients fail model- and data-randomisation tests.
   - Plain saliency passes, including on the weights flashed to the board (NB17, NB27, NB29, NB30).
 - **Duplicates.**
-  - Held-out-family tests contain no exact copies of the withheld family, and the stealthy families have no near-copies either.
+  - Held-out-family tests contain no exact copies of the withheld family, and near-copies of the stealthy families are rare (none on CICIoT2023, 1.4% for NF-BoT-IoT-v2 reconnaissance).
   - Random splits of NF-BoT-IoT-v2 are largely copies: recall falls from 0.994 to 0.966 on a duplicate-free split (NB28, NB29).
 - **Unseen attack families.**
   - Withheld volumetric families are detected (CICIoT2023 recall 0.970) and stealthy ones are missed (0.067).
   - No remedy for the network reaches more than 0.258 at a 1% false-alarm budget (NB21, NB22, NB25).
-  - A depth-10 decision tree does better on some families, but not on every dataset (NB29, NB30).
+  - A depth-10 decision tree does better on some families, but not on every dataset; 35 of 36 paired tests over three seeds are significant after Holm correction (NB29, NB30, NB31).
+- **Where the false alarms come from.**
+  - The 0.70 correlation-pruning threshold was chosen on F1, which barely registers false alarms: the benign FPR is 0.18% at 0.95 and 3.16% at 0.70 (NB32).
+  - In an exploratory add-one study on the test split, adding one long-window jitter feature (`HH_jit_L0.01_mean`) to the deployed 18 lowers the FPR from 3.16% to 0.34%, almost all of the gap to the 20-feature revision (NB33).
+  - A corrected training loop (stopping on the class-weighted validation loss) lowers the 18-feature FPR from 3.18% to 2.60%; dropout lowers the 20-feature revision's from 0.28% to 0.12% (five seeds, not flashed) (NB32, NB33).
 
 ## Repository map
 
 | Folder | Contents |
 |---|---|
-| [`notebooks/`](notebooks) | All Kaggle notebooks, NB01 to NB30, with their outputs. [`archive/pre-fix/`](notebooks/archive/pre-fix) holds earlier versions that later notebooks corrected |
-| [`results/`](results) | CSV and JSON outputs, one folder per notebook (`nb03`, `nb04`, `nb19`–`nb30`) |
+| [`notebooks/`](notebooks) | All Kaggle notebooks, NB01 to NB33, with their outputs. [`archive/pre-fix/`](notebooks/archive/pre-fix) holds earlier versions that later notebooks corrected |
+| [`results/`](results) | CSV and JSON outputs, one folder per notebook (`nb03`, `nb04`, `nb19`–`nb33`) |
 | [`models/`](models) | Saved Keras and INT8 TFLite models, scaler and selected features of the model comparison |
 | [`firmware/glimpse_wokwi_real/`](firmware/glimpse_wokwi_real) | Deployed firmware (verdict + saliency on the board, OLED dashboard), live-demo host tools in `live/`, logs of the first board session |
 | [`firmware/glimpse_board_v2/`](firmware/glimpse_board_v2) | Measurement firmware for bench, stream and charge runs; host scripts; all logs, reports and OLED photos |
@@ -93,8 +98,18 @@ All notebooks ran on Kaggle. Each one begins with a cell that lists its inputs.
 | [NB28](notebooks/nb28_paper-data-integrity-checks.ipynb) | Exact-duplicate audit and re-scoring on never-seen rows | [`nb28`](results/nb28) |
 | [NB29](notebooks/nb29_paper-strengthening-experiments.ipynb) | Duplicate-free splits, leave-one-device-out re-scoring, zero-shot re-fit, validity on three datasets, baselines, false-alarm factorial | [`nb29`](results/nb29) |
 | [NB30](notebooks/nb30_board-exports-and-solidity.ipynb) | 20-feature revision and board exports; tree and forest baselines with paired tests; transfer attack; near-duplicates | [`nb30`](results/nb30) |
+| [NB31](notebooks/nb31_confirmatory-fpr-and-seeded-tests.ipynb) | Flashed models on 5.98 million N-BaIoT rows outside every sample (confirmatory false-alarm test); tree-vs-network tests at all three seeds | [`nb31`](results/nb31) |
+| [NB32](notebooks/nb32_dl-methodology-checks.ipynb) | Deep-learning methodology checks: correlation-threshold sweep, training loop (bias initialisation, weighted validation loss, epoch budget, He initialisation), capacity and regularisation, logistic-regression baseline, calibration, ReLU diagnostics, feature-selection stability, determinism, per-device autoencoder | [`nb32`](results/nb32) |
+| [NB33](notebooks/nb33_fpr-source-and-20f-fixes.ipynb) | Source of the 18-feature false alarms: ten selection re-draws, add-one-feature study, recall at matched false-alarm budgets, corrected training loop and dropout on the 20-feature revision | [`nb33`](results/nb33) |
 
 NB05, NB10 and NB12 were firmware builds; they are in [`firmware/early/`](firmware/early).
+
+Notes on five notebooks:
+
+- **NB13** prints early timing estimates (about 1.58 ms for the INT8 forward pass and 4.1 ms for forward plus backward). They predate the board measurements; the measured values are in [`firmware/glimpse_board_v2/logs`](firmware/glimpse_board_v2/logs).
+- **NB19 and NB19b** disagree on cross-family quantisation-aware training. NB19 (longer training, its own split) reaches 0.994 recall on all three seeds; NB19b's five seeds give 0.659 ± 0.188. The paper reports both.
+- **NB23** was saved without outputs. Its results are the two files in [`results/nb23`](results/nb23); the three-seed re-run in NB29 has full outputs.
+- **NB32 and NB33** each export board headers (`results/nb32/board_export_fixed`, `results/nb33/board_export_20f_v2`) for models trained with the corrected loop. These were **not flashed**; every board measurement uses the weights exported by NB30. Each notebook prints its decision rules before any result and ends with a verdict table (`nb32_verdicts.md`, `nb33_verdicts.md`).
 
 ## Datasets
 
@@ -102,9 +117,9 @@ The datasets are public and are not copied here. Attach them to the notebooks as
 
 | Dataset | Kaggle | Used in |
 |---|---|---|
-| N-BaIoT | [mkashifn/nbaiot-dataset](https://www.kaggle.com/datasets/mkashifn/nbaiot-dataset) | NB01–NB20, NB26–NB30 |
-| CICIoT2023 | [madhavmalhotra/unb-cic-iot-dataset](https://www.kaggle.com/datasets/madhavmalhotra/unb-cic-iot-dataset) | NB21, NB25, NB28–NB30 |
-| NF-BoT-IoT-v2 | [dhoogla/nfbotiotv2](https://www.kaggle.com/datasets/dhoogla/nfbotiotv2) | NB22–NB24, NB28–NB30 |
+| N-BaIoT | [mkashifn/nbaiot-dataset](https://www.kaggle.com/datasets/mkashifn/nbaiot-dataset) | NB01–NB20, NB26–NB33 |
+| CICIoT2023 | [madhavmalhotra/unb-cic-iot-dataset](https://www.kaggle.com/datasets/madhavmalhotra/unb-cic-iot-dataset) | NB21, NB25, NB28–NB31 |
+| NF-BoT-IoT-v2 | [dhoogla/nfbotiotv2](https://www.kaggle.com/datasets/dhoogla/nfbotiotv2) | NB22–NB24, NB28–NB31 |
 | NF-UNSW-NB15-v2 | [dhoogla/nfunswnb15v2](https://www.kaggle.com/datasets/dhoogla/nfunswnb15v2) | NB23, NB28, NB29 |
 | NF-ToN-IoT-v2 | [dhoogla/nftoniotv2](https://www.kaggle.com/datasets/dhoogla/nftoniotv2) | NB23, NB28, NB29 |
 | NF-CSE-CIC-IDS2018-v2 | [dhoogla/nfcsecicids2018v2](https://www.kaggle.com/datasets/dhoogla/nfcsecicids2018v2) | NB23, NB28, NB29 |

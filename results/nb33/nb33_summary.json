@@ -1,0 +1,376 @@
+{
+ "verdicts": [
+  {
+   "id": "VR",
+   "question": "Do the original-loop models reproduce NB32/NB29?",
+   "verdict": "REPRODUCED",
+   "evidence": "18f 0.0318 (ref 0.0318); 20f 0.0028 (ref 0.0034)",
+   "paper_action": "None."
+  },
+  {
+   "id": "VA",
+   "question": "Is the deployed 18-feature set an unlucky draw?",
+   "verdict": "TYPICAL",
+   "evidence": "deployed FPR 0.0316; re-drawn sets 0.0190\u20130.0315 (median 0.0198); deployed worse than 6/10 by the rule; 10/10 draws contain HpHp_L0.01_weight",
+   "paper_action": "Report the FPR range across draws; the 3.2% is representative of the recipe."
+  },
+  {
+   "id": "VB",
+   "question": "Does one missing feature explain the 18f\u219220f gap?",
+   "verdict": "YES",
+   "evidence": "best: +HH_jit_L0.01_mean \u2192 FPR 0.0034, closes 98% of the gap (0.0316 \u2192 0.0028)",
+   "paper_action": "State the mechanism: the deployed set lacks HH_jit_L0.01_mean; pruning at 0.70 dropped it in favour of a correlated window."
+  },
+  {
+   "id": "VC",
+   "question": "Does dropout dominate the fixed loop at matched FPR (18f)?",
+   "verdict": "NO DIFFERENCE",
+   "evidence": "@0.5%: \u0394recall +0.1310 (thr 0.3109); @1.0%: \u0394recall +0.0002 (thr 0.0010); @2.0%: \u0394recall +0.0004 (thr 0.0010); \u0394pAUC +0.0065",
+   "paper_action": "Dropout only moves the operating point; report the natural-threshold gain as an operating-point effect."
+  },
+  {
+   "id": "VD-fixed",
+   "question": "Does 'fixed' improve the 20f revision?",
+   "verdict": "NO EFFECT",
+   "evidence": "FPR 0.0028 \u2192 0.0026 (\u0394 -0.0001, thr 0.0010); recall \u0394 +0.0001 (thr 0.0010); @1% budget recall 1.0000 vs 0.9999",
+   "paper_action": "Keep the measured 20f weights; one sentence in Appendix C."
+  },
+  {
+   "id": "VD-fixed_dropout",
+   "question": "Does 'fixed_dropout' improve the 20f revision?",
+   "verdict": "IMPROVES",
+   "evidence": "FPR 0.0028 \u2192 0.0012 (\u0394 -0.0015, thr 0.0010); recall \u0394 +0.0000 (thr 0.0010); @1% budget recall 1.0000 vs 0.9999",
+   "paper_action": "Candidate replacement for the board's 20f weights: board-vs-host stream only (same architecture)."
+  },
+  {
+   "id": "VE",
+   "question": "Does dropout spread reliance across inputs (18f)?",
+   "verdict": "NOT SHOWN",
+   "evidence": "top-1 saliency share fixed 0.231 \u2192 dropout 0.235",
+   "paper_action": "Leave the mechanism open."
+  }
+ ],
+ "rules": {
+  "VR": "Reproduction: 18f original loop within 0.005 of 0.0318 and 20f original loop within 0.002 of 0.0034.",
+  "VA": "The deployed set is UNLUCKY if its mean FPR exceeds that of at least 9 of the 10 re-drawn sets by the rule; TYPICAL otherwise.",
+  "VB": "A single feature EXPLAINS the gap if adding it (or the swap) closes \u2265 80% of the 18f\u219220f FPR gap under the same loop.",
+  "VC": "Dropout DOMINATES if, at every validation-set FPR budget, its test recall is higher than the fixed loop's by the rule or equal, never lower, and its partial AUC (FPR \u2264 2%) is not lower.",
+  "VD": "The corrected loop / dropout IMPROVES the 20f model by the direction rule with the 0.1 pp FPR minimum.",
+  "VE": "Report only: dropout SPREADS reliance if its mean top-1 saliency share is lower than the fixed loop's by > 3 SE."
+ },
+ "meta": {
+  "smoke": false,
+  "quick": false,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "seeds_main": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "tf": "2.21.0",
+  "keras": "3.13.2",
+  "minutes": 55.3
+ },
+ "partA": [
+  {
+   "set": "deployed18",
+   "n_features": 18.0,
+   "has_suspect": 0.0,
+   "fpr": 0.03162725730819116,
+   "recall": 0.9990805278218825,
+   "fp": 211.33333333333334
+  },
+  {
+   "set": "revision20",
+   "n_features": 20.0,
+   "has_suspect": 1.0,
+   "fpr": 0.0027935747780105757,
+   "recall": 0.9995918440575187,
+   "fp": 18.666666666666668
+  },
+  {
+   "set": "draw0",
+   "n_features": 20.0,
+   "has_suspect": 1.0,
+   "fpr": 0.019854335029432305,
+   "recall": 0.9994572871534038,
+   "fp": 132.66666666666666
+  },
+  {
+   "set": "draw1",
+   "n_features": 18.0,
+   "has_suspect": 1.0,
+   "fpr": 0.019006285543250522,
+   "recall": 0.9993989791616208,
+   "fp": 127.0
+  },
+  {
+   "set": "draw2",
+   "n_features": 19.0,
+   "has_suspect": 1.0,
+   "fpr": 0.03137783098872593,
+   "recall": 0.9989997936794137,
+   "fp": 209.66666666666666
+  },
+  {
+   "set": "draw3",
+   "n_features": 19.0,
+   "has_suspect": 1.0,
+   "fpr": 0.03137783098872593,
+   "recall": 0.999152291504077,
+   "fp": 209.66666666666666
+  },
+  {
+   "set": "draw4",
+   "n_features": 20.0,
+   "has_suspect": 1.0,
+   "fpr": 0.03137783098872593,
+   "recall": 0.9992105994958601,
+   "fp": 209.66666666666666
+  },
+  {
+   "set": "draw5",
+   "n_features": 18.0,
+   "has_suspect": 1.0,
+   "fpr": 0.03147760151651202,
+   "recall": 0.9989728822985908,
+   "fp": 210.33333333333334
+  },
+  {
+   "set": "draw6",
+   "n_features": 19.0,
+   "has_suspect": 1.0,
+   "fpr": 0.01965479397386012,
+   "recall": 0.9993855234712093,
+   "fp": 131.33333333333334
+  },
+  {
+   "set": "draw7",
+   "n_features": 19.0,
+   "has_suspect": 1.0,
+   "fpr": 0.019505138182180984,
+   "recall": 0.9992868484081918,
+   "fp": 130.33333333333334
+  },
+  {
+   "set": "draw8",
+   "n_features": 18.0,
+   "has_suspect": 1.0,
+   "fpr": 0.019056170807143568,
+   "recall": 0.9993496416301121,
+   "fp": 127.33333333333333
+  },
+  {
+   "set": "draw9",
+   "n_features": 20.0,
+   "has_suspect": 1.0,
+   "fpr": 0.019255711862715755,
+   "recall": 0.9993317007095635,
+   "fp": 128.66666666666666
+  }
+ ],
+ "partB": [
+  {
+   "variant": "+HH_jit_L0.01_mean",
+   "fpr": 0.0033921979447271277,
+   "recall": 0.9994169200821693,
+   "fp": 22.666666666666668
+  },
+  {
+   "variant": "+MI_dir_L0.01_variance",
+   "fpr": 0.013020053876085005,
+   "recall": 0.9993496416301121,
+   "fp": 87.0
+  },
+  {
+   "variant": "+HpHp_L1_pcc",
+   "fpr": 0.031178289933153747,
+   "recall": 0.999120894893117,
+   "fp": 208.33333333333334
+  },
+  {
+   "variant": "+HpHp_L1_radius",
+   "fpr": 0.03137783098872593,
+   "recall": 0.999152291504077,
+   "fp": 209.66666666666666
+  },
+  {
+   "variant": "+HpHp_L3_covariance",
+   "fpr": 0.031427716252618976,
+   "recall": 0.9990805278218825,
+   "fp": 210.0
+  },
+  {
+   "variant": "+HH_jit_L0.1_weight",
+   "fpr": 0.03147760151651202,
+   "recall": 0.9991702324246257,
+   "fp": 210.33333333333334
+  },
+  {
+   "variant": "swap HpHp_L0.1_weight->HpHp_L0.01_weight",
+   "fpr": 0.03147760151651202,
+   "recall": 0.9991612619643514,
+   "fp": 210.33333333333334
+  },
+  {
+   "variant": "+HpHp_L0.01_weight",
+   "fpr": 0.03162725730819116,
+   "recall": 0.9991836881150372,
+   "fp": 211.33333333333334
+  },
+  {
+   "variant": "+HpHp_L1_std",
+   "fpr": 0.031776913099870296,
+   "recall": 0.9990850130520196,
+   "fp": 212.33333333333334
+  }
+ ],
+ "partCD": [
+  {
+   "features": "18f",
+   "loop": "fixed",
+   "epochs_run": 139.8,
+   "nat_fpr": 0.02601,
+   "nat_recall": 0.999532,
+   "nat_fp": 173.8,
+   "b0.005_recall": 0.736909,
+   "b0.01_recall": 0.999131,
+   "b0.02_recall": 0.999314,
+   "b0.005_fpr": 0.007812,
+   "b0.01_fpr": 0.011853,
+   "b0.02_fpr": 0.024544,
+   "pauc02": 0.927763,
+   "auc": 0.997115
+  },
+  {
+   "features": "18f",
+   "loop": "fixed_dropout",
+   "epochs_run": 189.2,
+   "nat_fpr": 0.015145,
+   "nat_recall": 0.999548,
+   "nat_fp": 101.2,
+   "b0.005_recall": 0.867903,
+   "b0.01_recall": 0.999346,
+   "b0.02_recall": 0.999726,
+   "b0.005_fpr": 0.007752,
+   "b0.01_fpr": 0.011374,
+   "b0.02_fpr": 0.025142,
+   "pauc02": 0.934266,
+   "auc": 0.997383
+  },
+  {
+   "features": "18f",
+   "loop": "original",
+   "epochs_run": 37.0,
+   "nat_fpr": 0.031757,
+   "nat_recall": 0.999109,
+   "nat_fp": 212.2,
+   "b0.005_recall": 0.669146,
+   "b0.01_recall": 0.865823,
+   "b0.02_recall": 0.997099,
+   "b0.005_fpr": 0.005867,
+   "b0.01_fpr": 0.011045,
+   "b0.02_fpr": 0.022748,
+   "pauc02": 0.892458,
+   "auc": 0.995685
+  },
+  {
+   "features": "20f",
+   "loop": "fixed",
+   "epochs_run": 80.2,
+   "nat_fpr": 0.002634,
+   "nat_recall": 0.999682,
+   "nat_fp": 17.6,
+   "b0.005_recall": 0.999879,
+   "b0.01_recall": 0.999954,
+   "b0.02_recall": 0.99997,
+   "b0.005_fpr": 0.006585,
+   "b0.01_fpr": 0.010775,
+   "b0.02_fpr": 0.022149,
+   "pauc02": 0.995079,
+   "auc": 0.999803
+  },
+  {
+   "features": "20f",
+   "loop": "fixed_dropout",
+   "epochs_run": 147.8,
+   "nat_fpr": 0.001227,
+   "nat_recall": 0.999645,
+   "nat_fp": 8.2,
+   "b0.005_recall": 0.999962,
+   "b0.01_recall": 0.999989,
+   "b0.02_recall": 0.999997,
+   "b0.005_fpr": 0.006764,
+   "b0.01_fpr": 0.011134,
+   "b0.02_fpr": 0.020533,
+   "pauc02": 0.997632,
+   "auc": 0.999906
+  },
+  {
+   "features": "20f",
+   "loop": "original",
+   "epochs_run": 39.2,
+   "nat_fpr": 0.002754,
+   "nat_recall": 0.999629,
+   "nat_fp": 18.4,
+   "b0.005_recall": 0.99989,
+   "b0.01_recall": 0.999949,
+   "b0.02_recall": 0.999965,
+   "b0.005_fpr": 0.006705,
+   "b0.01_fpr": 0.010955,
+   "b0.02_fpr": 0.022718,
+   "pauc02": 0.994515,
+   "auc": 0.999776
+  }
+ ],
+ "partE": [
+  {
+   "features": "18f",
+   "loop": "fixed",
+   "top1_share": 0.2307,
+   "distinct_top": 3.4,
+   "modal_share": 0.6306
+  },
+  {
+   "features": "18f",
+   "loop": "fixed_dropout",
+   "top1_share": 0.2347,
+   "distinct_top": 8.0,
+   "modal_share": 0.662
+  },
+  {
+   "features": "18f",
+   "loop": "original",
+   "top1_share": 0.2483,
+   "distinct_top": 2.6,
+   "modal_share": 0.6097
+  },
+  {
+   "features": "20f",
+   "loop": "fixed",
+   "top1_share": 0.1808,
+   "distinct_top": 4.2,
+   "modal_share": 0.582
+  },
+  {
+   "features": "20f",
+   "loop": "fixed_dropout",
+   "top1_share": 0.2108,
+   "distinct_top": 6.2,
+   "modal_share": 0.5856
+  },
+  {
+   "features": "20f",
+   "loop": "original",
+   "top1_share": 0.1918,
+   "distinct_top": 3.6,
+   "modal_share": 0.5516
+  }
+ ]
+}

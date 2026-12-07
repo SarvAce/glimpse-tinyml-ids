@@ -1,0 +1,20 @@
+dataset,check,got,expected,match
+N-BaIoT,feature order of the flashed 18-feature model = NB11_FEATURES,True,True,True
+N-BaIoT,feature order of the flashed 20-feature model = NB16_FEATURES,True,True,True
+N-BaIoT,rows in the full dataset,7062606,7062606,True
+N-BaIoT,capture streams,89,89,True
+N-BaIoT,NB11 split train/test,"(378000, 81000)","(378000, 81000)",True
+N-BaIoT,NB16 stream-sample rows,587213,587213,True
+N-BaIoT,deployed 18f MLP (flashed) on the NB11 test split: tp,74252,74252,True
+N-BaIoT,deployed 18f MLP (flashed) on the NB11 test split: fp,214,214,True
+N-BaIoT,deployed 18f MLP (flashed) on the NB11 test split: fn,66,66,True
+N-BaIoT,deployed 18f MLP (flashed) on the NB11 test split: tn,6468,6468,True
+N-BaIoT,20f revision MLP (flashed) on the NB11 test split: fp,18,18,True
+N-BaIoT,20f revision MLP (flashed) on the NB11 test split: fn,30,30,True
+N-BaIoT,"depth-10 tree, 18f (flashed) on the NB11 test split: fp",3,3,True
+N-BaIoT,"depth-10 tree, 18f (flashed) on the NB11 test split: fn",28,28,True
+N-BaIoT,"depth-10 tree, 20f (flashed) on the NB11 test split: fp",45,45,True
+N-BaIoT,"depth-10 tree, 20f (flashed) on the NB11 test split: fn",8,8,True
+N-BaIoT,NB16 stream-sample rows (Part B),587213,587213,True
+CICIoT2023,NB25 rows loaded,1202079,1202079,True
+NF-BoT-IoT-v2,rows in the parquet,30420086,30420086,True
